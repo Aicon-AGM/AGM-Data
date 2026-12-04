@@ -1,0 +1,157 @@
+[
+  {
+    "path": "dino-large/model.safetensors",
+    "size": 1217522888,
+    "url": "https://huggingface.co/facebook/dinov2-large/resolve/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/model.safetensors",
+    "sha256": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23",
+    "op": "OP-08"
+  },
+  {
+    "path": "dino-large/config.json",
+    "size": 549,
+    "url": "https://huggingface.co/facebook/dinov2-large/resolve/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/config.json",
+    "sha256": "12df51c069a2dc1305e34ba71ef58bc2407ea553b75f4722a1715c1bce3bbed0",
+    "op": "OP-08"
+  },
+  {
+    "path": "dino-large/preprocessor_config.json",
+    "size": 436,
+    "url": "https://huggingface.co/facebook/dinov2-large/resolve/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/preprocessor_config.json",
+    "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+    "op": "OP-08"
+  },
+  {
+    "path": "dino-base/model.safetensors",
+    "size": 346345912,
+    "url": "https://huggingface.co/facebook/dinov2-base/resolve/f9e44c814b77203eaa57a6bdbbd535f21ede1415/model.safetensors",
+    "sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841",
+    "op": "OP-10"
+  },
+  {
+    "path": "dino-base/config.json",
+    "size": 548,
+    "url": "https://huggingface.co/facebook/dinov2-base/resolve/f9e44c814b77203eaa57a6bdbbd535f21ede1415/config.json",
+    "sha256": "f7ff4cfa73d2f70647dbf6950541ad25d73082d54c2e7e9bded160c7656b2a70",
+    "op": "OP-10"
+  },
+  {
+    "path": "dino-base/preprocessor_config.json",
+    "size": 436,
+    "url": "https://huggingface.co/facebook/dinov2-base/resolve/f9e44c814b77203eaa57a6bdbbd535f21ede1415/preprocessor_config.json",
+    "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+    "op": "OP-10"
+  },
+  {
+    "path": "csd/pytorch_model.bin",
+    "size": 2438228893,
+    "url": "https://huggingface.co/tomg-group-umd/CSD-ViT-L/resolve/5bc26a6fb0487f3f00a2a7313135103a005b1b67/pytorch_model.bin",
+    "sha256": "40e92fad63a361b8136100cd234c42d401ef9b34ff1748234318929ebcc7e7a1",
+    "op": "OP-09"
+  },
+  {
+    "path": "sscd.pt",
+    "size": 98791638,
+    "url": "https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_mixup.torchscript.pt",
+    "sha256": "9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56",
+    "op": "OP-10"
+  },
+  {
+    "path": "rtmw.zip",
+    "size": 213433855,
+    "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.zip",
+    "sha256": "a87e1af41a0a067776dba7d46e1c21c8f6e9f18e247e0e606718dd1f31e96ffd",
+    "op": "OP-07",
+    "members": [
+      {
+        "path": "rtmw.onnx",
+        "sha256": "bd033156e5104c4f5d2edfe0453e02661e30a2f3da453ec93c8764d561b83054"
+      }
+    ]
+  },
+  {
+    "path": "yolox.zip",
+    "size": 18887737,
+    "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/yolox_tiny_8xb8-300e_humanart-6f3252f9.zip",
+    "sha256": "36e09ca555916253fa1b5d51bec01e48e98e1f0af966c51ce3e844d8c8fc4cfc",
+    "op": "OP-07",
+    "members": [
+      {
+        "path": "yolox.onnx",
+        "sha256": "ceb11c07298f95c50d7c5abeb906d03340c85f23aa79e3e66966e7fb6c307250"
+      }
+    ]
+  },
+  {
+    "path": "antelopev2.zip",
+    "size": 360662982,
+    "url": "https://github.com/deepinsight/insightface/releases/download/v0.7/antelopev2.zip",
+    "sha256": "8e182f14fc6e80b3bfa375b33eb6cff7ee05d8ef7633e738d1c89021dcf0c5c5",
+    "op": "OP-10",
+    "members": [
+      {
+        "path": "insightface/models/antelopev2/glintr100.onnx",
+        "sha256": "4ab1d6435d639628a6f3e5008dd4f929edf4c4124b1a7169e1048f9fef534cdf"
+      },
+      {
+        "path": "insightface/models/antelopev2/scrfd_10g_bnkps.onnx",
+        "sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+      }
+    ]
+  },
+  {
+    "path": "PP-OCRv4_server_det/config.json",
+    "op": "OP-12",
+    "size": 2871,
+    "sha256": "85e51a89f2f2b0b82c16ad7a423e536f1858f682b02d66bab9da8d11a3c6ecfe",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv4_server_det/resolve/50dd9a19217e48ef97f93d6b67e29225c2561cb7/config.json"
+  },
+  {
+    "path": "PP-OCRv4_server_det/inference.json",
+    "op": "OP-12",
+    "size": 305107,
+    "sha256": "004a7bc5198f34bc8d95227b5054b8117ad11a216334e60ecaae2d57085da58b",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv4_server_det/resolve/50dd9a19217e48ef97f93d6b67e29225c2561cb7/inference.json"
+  },
+  {
+    "path": "PP-OCRv4_server_det/inference.pdiparams",
+    "op": "OP-12",
+    "size": 113295054,
+    "sha256": "48cecf9e30e9261a634126bc5211a2736508ae89d2d6199ef2ede06cdebe678f",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv4_server_det/resolve/50dd9a19217e48ef97f93d6b67e29225c2561cb7/inference.pdiparams"
+  },
+  {
+    "path": "PP-OCRv4_server_det/inference.yml",
+    "op": "OP-12",
+    "size": 903,
+    "sha256": "c34a5aea814e3f0c13bdf2175d20bb507c8a8f8cee9b86d645d8b9127147e15b",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv4_server_det/resolve/50dd9a19217e48ef97f93d6b67e29225c2561cb7/inference.yml"
+  },
+  {
+    "path": "PP-OCRv4_server_rec/config.json",
+    "op": "OP-12",
+    "size": 128091,
+    "sha256": "bc4d3d3fe29bd41790268781e4b4f144bac78c8063b34bbe74cfd3d61d6265aa",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv4_server_rec/resolve/a806024c010cbb4b762d7ddf3c1ed743e23c022d/config.json"
+  },
+  {
+    "path": "PP-OCRv4_server_rec/inference.json",
+    "op": "OP-12",
+    "size": 227027,
+    "sha256": "d547e9e374bd1afa4d1b590579daf56be4cfff5cc3074dab28c591dcb380f3ce",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv4_server_rec/resolve/a806024c010cbb4b762d7ddf3c1ed743e23c022d/inference.json"
+  },
+  {
+    "path": "PP-OCRv4_server_rec/inference.pdiparams",
+    "op": "OP-12",
+    "size": 90453599,
+    "sha256": "0319d16cb29b01788757164083da6512a5defb9bccdff5148a929bd43b2cd58f",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv4_server_rec/resolve/a806024c010cbb4b762d7ddf3c1ed743e23c022d/inference.pdiparams"
+  },
+  {
+    "path": "PP-OCRv4_server_rec/inference.yml",
+    "op": "OP-12",
+    "size": 53543,
+    "sha256": "84c9804febb08632e9ac4ac7b4ad133e4b00036f488f7509ff40fb8940733a84",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv4_server_rec/resolve/a806024c010cbb4b762d7ddf3c1ed743e23c022d/inference.yml"
+  }
+]

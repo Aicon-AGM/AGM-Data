@@ -1,0 +1,151 @@
+{
+  "authorized_use": "internal evaluation",
+  "color_policies": {
+    "embedded_icc_to_srgb_relative_colorimetric": 19,
+    "untagged_assumed_srgb": 1
+  },
+  "counts": {
+    "dlq": 0,
+    "filtered": 13,
+    "ok": 7,
+    "total": 20
+  },
+  "exact_comparison": "per-operator numeric payloads, enums, abstention reasons and lossless overlay SHA-256; exclude elapsed_ms and output paths",
+  "first_receipt": {
+    "config_sha256": "0f88ee17fc69a700cf7144b07fafe87bfa3448fa625de68a98284ac44efef757",
+    "counts": {
+      "dlq": 0,
+      "filtered": 13,
+      "ok": 7,
+      "total": 20
+    },
+    "elapsed_ms": 38657,
+    "input_sha256": "51a10342dc77c38f8d4942ccee7ce3dbbebf633ee6363b22f66916c30ca9f62c",
+    "output_sha256": "c5a04384d188caf7dc9d029ff1ce14cefc97588aa0b225d203c60edf73a1e6a7",
+    "pipeline_git_sha": "0a250bf97aa584e3421243fef94b4cb9e6e8e39f",
+    "shard_id": "cpu-op01-03"
+  },
+  "identical_observations": 20,
+  "inputs": [
+    {
+      "sha256": "d250c3cc6a235f91a399f109b6d4333e028cf26153c77c90c3ba25e89cc349f1",
+      "source": "001.jpg"
+    },
+    {
+      "sha256": "9c70eca1946ba07ab0e3eaa06047edb37142a8287c075ec94eca1e36a01479af",
+      "source": "002.jpg"
+    },
+    {
+      "sha256": "782e2e6592d4bfe7ce65afc289041ad43bafecd7adc8446f548f11c8ab368896",
+      "source": "003.jpg"
+    },
+    {
+      "sha256": "3207cdd863fac1ece89c7b25a221d96399f9a129d312388d8b2e006072a889ec",
+      "source": "004.jpg"
+    },
+    {
+      "sha256": "2f4c96c72e4abd68a7bc16065a1cbca9e909b0f2e61aaa76e2521e2a06aadfe3",
+      "source": "005.jpg"
+    },
+    {
+      "sha256": "1a129e02acc2a8f98c3e4d2890d8d8430694ffb54e82c732dd7d415ebaa0a66f",
+      "source": "006.jpg"
+    },
+    {
+      "sha256": "cc616356070134e9668c80bde0344c573e3b358487514955923be06f98853b36",
+      "source": "007.jpg"
+    },
+    {
+      "sha256": "ff98c85eec4f606b45de48e1efb1154a925e06ab117984fe7b66aae000a47f3a",
+      "source": "008.jpg"
+    },
+    {
+      "sha256": "7e67d3aa7850f3aaa8423378d8970e15b3690733702add6fadd8e4b10ec58fc0",
+      "source": "011.jpg"
+    },
+    {
+      "sha256": "2de3ccfa1c15be7afb354d77f6dd4583b0cde75111453ce8f7fad3e2d6a2c003",
+      "source": "012.jpg"
+    },
+    {
+      "sha256": "f915748a8ca98d8b4d905186cd5fafb340d50e62476586d0435b42c74a7bf0a4",
+      "source": "014.jpg"
+    },
+    {
+      "sha256": "018962f2b6687297512f69217297fb9ba64505655a02ef848102b332c3185ede",
+      "source": "015.jpg"
+    },
+    {
+      "sha256": "4d42f6cabeacecdefaf8078209ba45ab8d84a1f765fd24cf1dc2b0e6fd143556",
+      "source": "016.jpg"
+    },
+    {
+      "sha256": "ba634b869922f5052c29197689f881931235cf17bae2b14972f4bb2a83585354",
+      "source": "017.jpg"
+    },
+    {
+      "sha256": "e1806bf11de54890bf532d2456272df90ce65dd2246753e521f6643089347d34",
+      "source": "018.jpg"
+    },
+    {
+      "sha256": "76b20d8b57d1dc83cff7ca57f0cbc9ea3ad343ab84d795a25008946e1976d7fd",
+      "source": "019.jpg"
+    },
+    {
+      "sha256": "21a3384ad546e00416b039e360552a2ebfac0c373d7e496ffb71e9bb0d6d4ac9",
+      "source": "020.jpg"
+    },
+    {
+      "sha256": "36b827a82db055831037e017845bb922b1fd48055d85c7581df1fca2c93b7edc",
+      "source": "021.jpg"
+    },
+    {
+      "sha256": "c9a3b4e63b5366029b23e38a10be4c21189627413f08a0a2302c07d42c36106c",
+      "source": "022.jpg"
+    },
+    {
+      "sha256": "9e189bb26893456c840fee46c09cf634e93a20daf210d4ed69cc1bd8ce6db4ca",
+      "source": "023.jpg"
+    }
+  ],
+  "overlay_count_per_run": 40,
+  "partial_diagnostics": {
+    "OP-01": 13
+  },
+  "runtime": {
+    "max_color_axis": 768,
+    "max_native_patch": 512,
+    "numpy": "2.4.6",
+    "operators": [
+      "OP-01",
+      "OP-02",
+      "OP-03"
+    ],
+    "pillow": "13.0.0",
+    "pipeline_git_sha": "0a250bf97aa584e3421243fef94b4cb9e6e8e39f",
+    "python": "3.11.13"
+  },
+  "second_receipt": {
+    "config_sha256": "0f88ee17fc69a700cf7144b07fafe87bfa3448fa625de68a98284ac44efef757",
+    "counts": {
+      "dlq": 0,
+      "filtered": 13,
+      "ok": 7,
+      "total": 20
+    },
+    "elapsed_ms": 41262,
+    "input_sha256": "51a10342dc77c38f8d4942ccee7ce3dbbebf633ee6363b22f66916c30ca9f62c",
+    "output_sha256": "807c71922c41b60c0beba4bea62c9ecd0a326486020c410b4aef8a97b4a3efd9",
+    "pipeline_git_sha": "0a250bf97aa584e3421243fef94b4cb9e6e8e39f",
+    "shard_id": "cpu-op01-03"
+  },
+  "selection": "first 20 numbered JPGs with min side >=768 and <=48MP",
+  "unavailable_reasons": {
+    "OP-01: insufficient mid-exposure near-neutral pixels for a rendered-neutral CCT estimate": 13
+  },
+  "valid_reports": {
+    "OP-01": 7,
+    "OP-02": 20,
+    "OP-03": 20
+  }
+}

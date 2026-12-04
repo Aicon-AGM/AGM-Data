@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "model_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Model Id",
+      "type": "string"
+    },
+    "parsed_json": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Parsed Json",
+      "type": "object"
+    },
+    "prompt_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prompt Sha256",
+      "type": "string"
+    },
+    "raw_thinking": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Raw Thinking"
+    },
+    "usage_tokens": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "title": "Usage Tokens",
+      "type": "object"
+    }
+  },
+  "required": [
+    "raw_thinking",
+    "parsed_json",
+    "model_id",
+    "prompt_sha256",
+    "usage_tokens"
+  ],
+  "title": "VLMResponse",
+  "type": "object"
+}

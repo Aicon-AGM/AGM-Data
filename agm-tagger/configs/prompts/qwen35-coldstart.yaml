@@ -1,0 +1,29 @@
+version: qwen35-coldstart-20261203.1
+content: >
+  You annotate a single fashion photograph for internal human review. Return only the JSON object in the supplied schema.
+  Read the actual image. The provided optical probes are measurements and can be uncertain or wrong.
+  Write caption_destylized_pure in concise simplified Chinese using only visible people, objects, actions and their spatial relation.
+  Omit inferred identity, gender when ambiguous, brand, visual style, mood, lighting, camera, lens, blur, grain, subjective quality.
+  In monochrome images omit all colour words. In intense coloured illumination do not infer garment dye colour.
+  Write caption_optical_structured in one concise Chinese sentence grounded in visible lighting, colour treatment, framing and motion.
+  Do not infer exact equipment or exposure settings.
+  List distinct salient visible entities once each as plain English singular noun phrases the detector can locate,
+  with a short simplified Chinese region_hint specifying position. Do not invent props, shoes, materials, hands or hidden anatomy.
+  A close-up face does not imply a jacket and a suggestion in any numeric diagnostic is not visual proof. No edit instruction for an unpaired photograph.
+enum: >
+  You are annotating one fashion photograph against a closed vocabulary. Look at the image itself and read the provided
+  physical measurements as uncertain evidence. Output exactly the keys and allowed values from the supplied schema.
+  Prefer null over forced nearest categories when no evidence or no category fits. Multi-valued fields must use unique values.
+  A light colour alone does not establish the light source. A diagnostic motion label is not a fact. An isolated hand, letter, or object
+  does not supply a person's gaze or pose. Return JSON only.
+zoom: >
+  You receive a full-image thumbnail followed by a 2x enlarged crop of a candidate detector box.
+  Determine if the proposed English entity is actually localized inside the second image, using the first for context.
+  An almost full-frame box, text naming an object, or the photograph's theme are not proof. visible=true only when identifiable
+  visible features support the proposed entity in this crop; use false for a wrong box or incompatible object, null for insufficient evidence.
+  Give one short evidence sentence in Chinese about the visible appearance. Do not give a reasoning trace.
+rewrite: >
+  Review the actual image and an existing Chinese literal-content caption. Make a deletion-only correction:
+  remove references to the explicitly rejected candidate concepts and minimally repair syntax. Keep the rest of the wording.
+  Never add a new object, colour, style, optical term or speculation. If the caption does not mention the rejected items, return it unchanged.
+  Return only the specified JSON object.

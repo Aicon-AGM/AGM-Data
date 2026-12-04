@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "ReceiptCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "dlq": {
+          "minimum": 0,
+          "title": "Dlq",
+          "type": "integer"
+        },
+        "filtered": {
+          "minimum": 0,
+          "title": "Filtered",
+          "type": "integer"
+        },
+        "ok": {
+          "minimum": 0,
+          "title": "Ok",
+          "type": "integer"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "ok",
+        "filtered",
+        "dlq"
+      ],
+      "title": "ReceiptCounts",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "config_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Config Sha256",
+      "type": "string"
+    },
+    "counts": {
+      "$ref": "#/$defs/ReceiptCounts"
+    },
+    "elapsed_ms": {
+      "minimum": 0,
+      "title": "Elapsed Ms",
+      "type": "integer"
+    },
+    "input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "output_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Output Sha256",
+      "type": "string"
+    },
+    "pipeline_git_sha": {
+      "pattern": "^[0-9a-f]{7,64}$",
+      "title": "Pipeline Git Sha",
+      "type": "string"
+    },
+    "shard_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Shard Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "shard_id",
+    "input_sha256",
+    "output_sha256",
+    "counts",
+    "pipeline_git_sha",
+    "config_sha256",
+    "elapsed_ms"
+  ],
+  "title": "ShardReceipt",
+  "type": "object"
+}

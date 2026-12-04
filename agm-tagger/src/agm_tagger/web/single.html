@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AGM 单图在线审片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172c26;background:#f3f5f3;font:15px/1.55 Inter,"Microsoft YaHei",sans-serif}
+header{padding:14px 4vw;background:#193d34;color:white;display:flex;align-items:center;justify-content:space-between}header h1{font-size:22px;margin:0}header a{color:white}
+main{padding:20px 3vw;max-width:1560px;margin:auto}.bar,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.cols{display:grid;grid-template-columns: minmax(340px,2fr) minmax(280px,1fr);gap:16px;margin-top:14px}
+section,aside,.bar{padding:16px;background:white;border:1px solid #ccd6d1;border-radius:8px}h2{margin:0 0 8px;font-size:18px}h3{font-size:15px}
+label{display:block;margin:6px 0}button,input,select,textarea{font:inherit;border:1px solid #b0bdb7;border-radius:4px;padding:6px 9px;background:white;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:#175342;color:white}small,#status,#meta{color:#53685d;overflow-wrap:anywhere}
+.err{color:#932e22!important}.scores{display:grid;grid-template-columns:1fr 1fr;gap:6px}select,aside input,textarea{width:100%}
+#view{height:62vh;min-height:200px;overflow:auto;background:#25302b;margin:8px 0;overscroll-behavior:contain}
+#stage{position:relative;margin:auto}#photo{display:block;width:100%;height:100%}#overlay{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+fieldset{border:0;margin:0;padding:0}code{font-size:12px;overflow-wrap:anywhere}#last{margin-top:8px}#fixes li{overflow-wrap:anywhere}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.scores{grid-template-columns:1fr 1fr}}
+</style>
+<header><h1>单图在线审片</h1><a href="/">资产入库</a></header>
+<main><div class="bar"><label>审片人代号 <input id="reviewer" maxlength="80"></label><button id="claim">领取一张</button><span id="status" role="status" aria-live="polite">填写你的审片人代号后领图。</span></div>
+<div class="cols"><section><h2>原图</h2><small id="meta"></small>
+<div id="view"><div id="stage" hidden><img id="photo" alt="当前租约的审片原图"><svg id="overlay" viewBox="0 0 1 1" preserveAspectRatio="none" aria-label="拖动框选纠正位置"></svg></div></div>
+<div class="tools"><button id="fit">适配窗口</button><button id="minus" aria-label="缩小">−</button><output id="level"></output><button id="plus" aria-label="放大">＋</button><small>滚轮缩放，滚动条查看局部</small></div></section>
+<aside><h2>人工判读</h2><fieldset id="edit" disabled><div id="scores" class="scores"></div>
+<details><summary>添加字段纠正与证据框</summary><p>在图上拖出矩形，可随字段纠正保存。</p><label>字段路径<input id="field" placeholder="填要纠正的实际字段路径"></label>
+<label>替换为（JSON 值）<textarea id="value" rows="2" placeholder='例如 "frozen_crisp"'></textarea></label><button id="add">加入纠正</button> <button id="clearbox">清除当前框</button></details>
+<ul id="fixes"></ul><label>本次人工结论<select id="decision"><option value="">请选择</option><option value="ACCEPT">接受</option><option value="REJECT">拒绝</option></select></label></fieldset>
+<button class="primary" id="submit" disabled>提交本图判读</button><div id="last" aria-live="polite"></div></aside></div></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const dims={hand_anatomy:"手部解剖",degradation_coherence:"退化一致性",content_grounding:"内容可见性",style_fidelity:"摄影风格遵循"};
+for(const [key,text] of Object.entries(dims)){
+  const label=document.createElement("label"),select=document.createElement("select");
+  label.textContent=text;select.id=key;select.add(new Option("未评",""));
+  for(const [value,caption] of [["0","0 · 不符合"],["1","1 · 部分符合"],["2","2 · 符合"],["U","U · 证据不足"],["NA","NA · 不适用"]])select.add(new Option(caption,value));
+  label.append(select);$("scores").append(label);
+}
+const store="agm.single.review.v1";
+let work=null,zoom=null,drag=null,busy=false,loaded=false;
+function message(text,error=false){$("status").textContent=text;$("status").className=error?"err":""}
+function persist(){if(work)sessionStorage.setItem(store,JSON.stringify(work));else sessionStorage.removeItem(store)}
+const draftKey=(reviewer,asset)=>JSON.stringify([store,"expired",reviewer,asset]);
+function controls(){
+  const expired=work && Date.now()>=Date.parse(work.task.lease_expires_at);
+  $("edit").disabled=!work||!loaded||busy||Boolean(work.pending)||expired;
+  $("submit").disabled=busy||!work||(!work.pending&&(!loaded||expired));
+  $("submit").textContent=work?.pending?"重试原提交":"提交本图判读";
+  $("claim").disabled=busy||Boolean(work && (!expired||work.pending));
+  $("reviewer").disabled=busy||Boolean(work&&(!expired||work.pending));
+}
+async function api(url,options){
+  const r=await fetch(url,{cache:"no-store",...options});
+  if(r.status===204)return null;
+  const data=await r.json();
+  if(!r.ok){const err=new Error(data.message||("HTTP "+r.status));err.status=r.status;throw err}
+  return data;
+}
+function saveForm(){
+  if(!work||work.pending)return;
+  work.scores=Object.fromEntries(Object.keys(dims).filter(k=>$(k).value).map(k=>[k,$(k).value]));
+  work.decision=$("decision").value;work.field=$("field").value;work.value=$("value").value;persist();
+}
+$("edit").addEventListener("input",saveForm);
+function showFixes(){
+  $("fixes").replaceChildren();
+  for(const [i,c] of (work?.corrections||[]).entries()){
+    const li=document.createElement("li"),del=document.createElement("button");
+    li.textContent=c.field+" → "+JSON.stringify(c.value)+(c.bbox_norm?"（已圈框）":"");del.textContent="移除";
+    del.onclick=()=>{work.corrections.splice(i,1);persist();showFixes();boxes()};li.append(del);$("fixes").append(li);
+  }
+}
+function boxes(){
+  const overlay=$("overlay");overlay.replaceChildren();
+  for(const b of [...(work?.corrections||[]).map(c=>c.bbox_norm),work?.box,drag?.box].filter(Boolean)){
+    const r=document.createElementNS("http://www.w3.org/2000/svg","rect");
+    for(const [k,v] of Object.entries({x:b[0],y:b[1],width:b[2]-b[0],height:b[3]-b[1],fill:"#ffca46","fill-opacity":.12,stroke:"#ffca46","stroke-width":2,"vector-effect":"non-scaling-stroke"}))r.setAttribute(k,v);
+    overlay.append(r);
+  }
+}
+function point(e){const r=$("overlay").getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]}
+function dragBox(a,b){return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])].map(Math.fround)}
+$("overlay").onpointerdown=e=>{if($("edit").disabled||e.button!==0)return;e.preventDefault();drag={id:e.pointerId,start:point(e)};e.currentTarget.setPointerCapture(e.pointerId)};
+$("overlay").onpointermove=e=>{if(drag?.id===e.pointerId){drag.box=dragBox(drag.start,point(e));boxes()}};
+$("overlay").onpointerup=e=>{if(drag?.id!==e.pointerId)return;let b=dragBox(drag.start,point(e));if(b[2]>b[0]&&b[3]>b[1])work.box=b;drag=null;persist();boxes()};
+$("overlay").onpointercancel=()=>{drag=null;boxes()};
+$("clearbox").onclick=()=>{work.box=null;persist();boxes()};
+$("add").onclick=()=>{try{
+  if(!$("field").value.trim())throw new Error("请填写字段路径。");
+  work.corrections.push({field:$("field").value.trim(),value:JSON.parse($("value").value),bbox_norm:work.box||null});
+  $("field").value="";$("value").value="";work.box=null;saveForm();showFixes();boxes();
+}catch(err){message("纠正未加入。"+err.message,true)}};
+function size(){
+  const img=$("photo"),view=$("view");if(!loaded)return;
+  const scale=zoom??Math.min(1,view.clientWidth/img.naturalWidth,view.clientHeight/img.naturalHeight);
+  $("stage").style.width=(img.naturalWidth*scale)+"px";$("stage").style.height=(img.naturalHeight*scale)+"px";$("level").textContent=Math.round(100*scale)+"%";
+}
+function zoomBy(factor,event){
+  if(!loaded||drag)return;
+  const view=$("view"),r=$("stage").getBoundingClientRect(),v=view.getBoundingClientRect(),x=event?.clientX??(v.left+view.clientWidth/2),y=event?.clientY??(v.top+view.clientHeight/2);
+  const u=(x-r.left)/r.width,t=(y-r.top)/r.height;
+  zoom=Math.min(4,Math.max(.02,r.width/$("photo").naturalWidth*factor));size();const after=$("stage").getBoundingClientRect();
+  view.scrollLeft+=after.left+after.width*u-x;view.scrollTop+=after.top+after.height*t-y;
+}
+$("view").addEventListener("wheel",e=>{if(loaded&&!e.shiftKey){e.preventDefault();zoomBy(e.deltaY<0?1.25:.8,e)}},{passive:false});
+$("fit").onclick=()=>{zoom=null;size();$("view").scrollTo(0,0)};$("minus").onclick=()=>zoomBy(.8);$("plus").onclick=()=>zoomBy(1.25);
+new ResizeObserver(()=>{if(zoom===null)size()}).observe($("view"));
+function open(){
+  loaded=false;zoom=null;$("stage").hidden=true;
+  $("meta").textContent=work?work.task.payload.asset_id+" · 租约到 "+new Date(work.task.lease_expires_at).toLocaleTimeString():"";
+  for(const k of Object.keys(dims))$(k).value=work?.scores[k]||"";
+  $("decision").value=work?.decision||"";$("field").value=work?.field||"";$("value").value=work?.value||"";
+  showFixes();boxes();controls();
+  if(!work){$("photo").removeAttribute("src");return}
+  $("reviewer").value=work.reviewer;
+  $("photo").onload=()=>{loaded=true;$("stage").hidden=false;size();controls()};
+  $("photo").onerror=()=>{loaded=false;message("无法显示租约原图。请检查租约、图片格式或刷新页面重试。",true);controls()};
+  $("photo").src=work.task.payload.image_url;
+}
+$("claim").onclick=async()=>{
+  const reviewer=$("reviewer").value.trim();if(!reviewer)return message("请填写审片人代号。",true);
+  busy=true;controls();
+  try{
+    const task=await api("/v2/workbench/next-task?"+new URLSearchParams({reviewer_id:reviewer,mode:"single"}));
+    if(work)sessionStorage.setItem(draftKey(work.reviewer,work.task.payload.asset_id),JSON.stringify(work));
+    const saved=task?JSON.parse(sessionStorage.getItem(draftKey(reviewer,task.payload.asset_id))):null;
+    work=task?{scores:{},corrections:[],decision:"",...saved,task,reviewer,start:Date.now(),pending:null}:null;
+    persist();open();message(task?"已领图，按可见证据评分。":"队列为空，或其余图片正在审阅。");
+  }catch(err){message(err.message,true)}finally{busy=false;controls()}
+};
+$("submit").onclick=async()=>{
+  try{
+    if(!work.pending){
+      saveForm();
+      if(!Object.keys(work.scores).length||!work.decision)throw new Error("请至少给一个维度评分，并选择人工结论。");
+      if(work.field||work.value||work.box)throw new Error("请先加入尚未保存的字段纠正，或清空字段与框。");
+      work.pending={task_id:work.task.task_id,reviewer_id:work.reviewer,mode:"single",idempotency_key:Array.from(crypto.getRandomValues(new Uint8Array(16)),c=>c.toString(16).padStart(2,"0")).join(""),
+        elapsed_ms:Math.max(0,Date.now()-work.start),verdict:{asset_id:work.task.payload.asset_id,dimension_scores:work.scores,corrections:work.corrections,decision:work.decision}};
+      persist();
+    }
+    busy=true;controls();
+    const r=await api("/v2/workbench/submit-verdict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(work.pending)});
+    $("last").textContent="已保存 "+work.task.payload.asset_id+" · "+r.new_asset_status;
+    sessionStorage.removeItem(draftKey(work.reviewer,work.task.payload.asset_id));work=null;persist();open();message("已提交，可领取下一张。");
+  }catch(err){if(err.status>=400&&err.status<500){work.pending=null;persist()}message(err.message,true)}finally{busy=false;controls()}
+};
+try{work=JSON.parse(sessionStorage.getItem(store));open();if(work)message(work.pending?"上次提交待确认。请重试原提交。":"已恢复此标签页的租约和判读。")}catch(err){message(err.message,true)}
+setInterval(controls,1000);
+</script></html>

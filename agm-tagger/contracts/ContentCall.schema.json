@@ -1,0 +1,56 @@
+{
+  "$defs": {
+    "CandidateEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "phrase": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Phrase",
+          "type": "string"
+        },
+        "region_hint": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Region Hint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "phrase",
+        "region_hint"
+      ],
+      "title": "CandidateEntity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidate_entities": {
+      "items": {
+        "$ref": "#/$defs/CandidateEntity"
+      },
+      "title": "Candidate Entities",
+      "type": "array"
+    },
+    "caption_destylized_pure": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Caption Destylized Pure",
+      "type": "string"
+    },
+    "caption_optical_structured": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Caption Optical Structured",
+      "type": "string"
+    }
+  },
+  "required": [
+    "caption_destylized_pure",
+    "caption_optical_structured",
+    "candidate_entities"
+  ],
+  "title": "ContentCall",
+  "type": "object"
+}

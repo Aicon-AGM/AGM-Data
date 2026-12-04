@@ -1,0 +1,29 @@
+{
+  "operators": {
+    "OP-01": ["highlight_lab_ab", "midtone_lab_ab", "shadow_lab_ab", "chroma_std", "chroma_p95", "is_monochrome_hard", "cct_kelvin_est"],
+    "OP-02": ["motion_anisotropy_score", "dominant_blur_angle_deg", "blur_length_px", "global_lap_var", "motion_class"],
+    "OP-03": ["luma_percentiles", "shadow_crush_ratio", "highlight_clip_ratio", "grain_psd_peak", "chroma_luma_noise_ratio", "halation_score"],
+    "OP-04": ["depth_map_uri", "depth_preview_webp", "fg_bg_depth_sep", "fg_lap_sharpness", "bg_lap_sharpness", "est_bokeh_radius_px"],
+    "OP-05": ["masks_parquet_uri", "subject_area_ratio", "part_area_map"],
+    "OP-06": ["grounded_entities"],
+    "OP-07": ["hands"],
+    "OP-08": ["ada_dinov2_vec", "spatial_dino_vec"],
+    "OP-09": ["pos_free_style_vec", "backend_version"],
+    "OP-10": ["face_embeddings", "sscd_copy_vec", "bg_scene_vec"],
+    "OP-11": ["boundary_cct_jump", "fg_bg_light_angle_diff", "fg_bg_grain_psd_l1", "cutout_suspicion_score"],
+    "OP-12": ["ocr_boxes", "has_magazine_typography", "has_watermark", "raw_exif_dict"]
+  },
+  "endpoints": {
+    "/v2/assets/ingest": ["post", 202, ["items"], ["batch_id", "accepted", "duplicates", "rejected"]],
+    "/v2/tagger/run-l1-l2": ["post", 202, ["asset_ids", "l2_mode", "force_rerun"], ["job_id", "workflow_ids"]],
+    "/v2/assets/{asset_id}": ["get", 200, ["asset_id", "include_signed_urls"], ["record", "media_urls"]],
+    "/v2/workbench/next-task": ["get", 200, ["reviewer_id", "mode", "lease_sec"], ["task_id", "mode", "lease_expires_at", "payload"]],
+    "/v2/workbench/submit-verdict": ["post", 200, ["task_id", "reviewer_id", "idempotency_key", "elapsed_ms", "mode", "verdict"], ["task_id", "new_asset_status", "next_action", "qa_snapshot"]],
+    "/v2/looks/compile-spec-card": ["post", 201, ["look_name", "asset_ids", "invariant_anchors", "non_invariant_distractors"], ["look_name", "asset_ids", "invariant_anchors", "non_invariant_distractors", "style_cluster_id", "cross_shoot_verified"]],
+    "/v2/workbench/qa-metrics": ["get", 200, ["window_hours", "reviewer_id"], ["auto_pass_rate", "conflict_breakdown", "reviewers", "global_fleiss_kappa"]],
+    "/v2/datasets/compile-snapshot": ["post", 202, ["snapshot_name", "filter_sql_or_predicates", "split_ratios", "output_format"], ["job_id", "lakefs_branch"]],
+    "/v2/jobs/{job_id}": ["get", 200, ["job_id"], ["job_id", "status", "progress", "funnel_stats", "receipt_uris", "dlq_uri"]]
+  },
+  "error_codes": ["ERR_INVALID_IMAGE", "ERR_SCHEMA_VALIDATION", "ERR_L1_TIMEOUT", "ERR_L2_PARSE_FAIL", "ERR_RULE_CONFLICT_UNRESOLVED", "ERR_TASK_LOCK_CONFLICT", "ERR_CALIBRATION_REQUIRED", "ERR_BLIND_SPLIT_LEAK", "ERR_INSUFFICIENT_LOOK_REFS"],
+  "ws_events": ["JOB_PROGRESS", "CALIBRATION_ALERT", "ARBITRATION_ASSIGNED"]
+}

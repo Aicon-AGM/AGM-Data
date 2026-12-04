@@ -1,0 +1,577 @@
+{
+  "accuracy": 1.0,
+  "correct_by_class_out_of_20": {
+    "directional_shutter_drag": 20,
+    "unintentional_defocus": 20
+  },
+  "met_95pct": true,
+  "n": 40,
+  "optics_source_sha256": "874c10a741afe34504d27c0d4e241446def7009c70f3e45ac496e186d81f11bc",
+  "preregistered_gate": "at least 38 correct of 40, abstentions count as incorrect",
+  "psf": "uniform 15-pixel line along 15 degrees and isotropic Gaussian sigma = 15 / sqrt(24) px",
+  "rows": [
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.7240864422544688,
+        "dominant_blur_angle_deg": 7.801305128574498,
+        "global_lap_var": 0.0013274115583165784,
+        "motion_anisotropy_score": 0.9180575420363226,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "cbae9265abdc4f905af70816c1a58a79fdf3d3031fc28ea265045ac90a2979d5",
+      "source": "101.webp",
+      "source_sha256": "b103c21d6f2c839ec3b7067e03018e7e2052751df3c5d6217f1de4327caa65b7"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.2203577204291802,
+        "dominant_blur_angle_deg": 66.05271310229027,
+        "global_lap_var": 3.551099688832457e-05,
+        "motion_anisotropy_score": 0.2411614550931532,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "00b6e9a14b9b310abe78bac554a4202df14437c556680b47b5101abf12dcf7b4",
+      "source": "101.webp",
+      "source_sha256": "b103c21d6f2c839ec3b7067e03018e7e2052751df3c5d6217f1de4327caa65b7"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.843152322234257,
+        "dominant_blur_angle_deg": 16.38060346207942,
+        "global_lap_var": 0.00042102837306533,
+        "motion_anisotropy_score": 0.8923941296649153,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "2548ba712119d09d752d60edc9a6d0d6c012ccd2e94a64abde05b483c5c730a5",
+      "source": "102.webp",
+      "source_sha256": "88a6a894bbd29fd17f5a05a7139197b2f4b7c8dfac5b18eb9e40b1a9d03454bf"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.7497770752610773,
+        "dominant_blur_angle_deg": 64.02106277045073,
+        "global_lap_var": 1.0239154438242398e-05,
+        "motion_anisotropy_score": 0.11959614677013111,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "c1ee282a2465025465a6623c3e77d22404b8580bf18db500ac4e72adb193f349",
+      "source": "102.webp",
+      "source_sha256": "88a6a894bbd29fd17f5a05a7139197b2f4b7c8dfac5b18eb9e40b1a9d03454bf"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.690916037752124,
+        "dominant_blur_angle_deg": 14.429692479471399,
+        "global_lap_var": 0.00017618464265642454,
+        "motion_anisotropy_score": 0.7598850812028721,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "4291b53aa9c812bb6213c1a65d2ed9102268ae4f4789a0779838e361377c8683",
+      "source": "103.webp",
+      "source_sha256": "cdb7cd6c38710c090d98f4b5acc44aa024c9bafdec9907d38e498163c390337e"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 4.140756318583345,
+        "dominant_blur_angle_deg": 83.48064569538995,
+        "global_lap_var": 2.668116155948753e-06,
+        "motion_anisotropy_score": 0.7836729147501679,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "6aba18f70287b3b57b2fb8c71d56f832aab8a837d0a82c2f76d109b0bea7a509",
+      "source": "103.webp",
+      "source_sha256": "cdb7cd6c38710c090d98f4b5acc44aa024c9bafdec9907d38e498163c390337e"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.6956069460562424,
+        "dominant_blur_angle_deg": 12.640962998747796,
+        "global_lap_var": 0.0005833434755281462,
+        "motion_anisotropy_score": 0.8482809615844096,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "9ea3a2d5bedc90f1442222da34e47ed74bcace0955349d04548f66ade14bb1f3",
+      "source": "104.webp",
+      "source_sha256": "7c4ef025646f4e00a737bbd5f191e0a47176737e0c9a6c92828cba9340fd0067"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.7368823497182286,
+        "dominant_blur_angle_deg": 119.14573475370645,
+        "global_lap_var": 1.777053444893283e-05,
+        "motion_anisotropy_score": 0.3633736973697605,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "d7aed8c6cae40cd93413253dd4d569dafdd91e305ef2049b8df1312167215525",
+      "source": "104.webp",
+      "source_sha256": "7c4ef025646f4e00a737bbd5f191e0a47176737e0c9a6c92828cba9340fd0067"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.7032101978826811,
+        "dominant_blur_angle_deg": 17.824911346228276,
+        "global_lap_var": 0.0008294640953158025,
+        "motion_anisotropy_score": 0.8834940194932138,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "b36e970e9817bb9ebd6d91690924c9762001a23d58f579009a115322eab08710",
+      "source": "105.webp",
+      "source_sha256": "4f09d808fcf922f48f80195c7133a99389d780755b18dc61acddb55aedcddda8"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.6507264101134447,
+        "dominant_blur_angle_deg": 33.21161190010817,
+        "global_lap_var": 1.4779868605200172e-05,
+        "motion_anisotropy_score": 0.1541934303906236,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "64f9122135ef99575f8098de9b5c6a9e2ecd2abeda9d45b4c447bb5a39701939",
+      "source": "105.webp",
+      "source_sha256": "4f09d808fcf922f48f80195c7133a99389d780755b18dc61acddb55aedcddda8"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.7463045878244218,
+        "dominant_blur_angle_deg": 16.60327570182666,
+        "global_lap_var": 0.0008917454807808402,
+        "motion_anisotropy_score": 0.8921502675363091,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "f0e3c5bfd90bf401ee4990c5cc93dd3cbb2a4fa8d03f999a81f9d7e1e59d3696",
+      "source": "106.webp",
+      "source_sha256": "2b5229d4ca5304eb6e55ad8a3ea5d82fcbf8c6f733666b1752618e69268961f6"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 4.089431514484968,
+        "dominant_blur_angle_deg": 36.08220172980209,
+        "global_lap_var": 1.9498872065997593e-05,
+        "motion_anisotropy_score": 0.35243496106317396,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "4d9bee227a06784b3baa2ba9567780c80c0f8ae3e3b6748aac35a651b0ec764b",
+      "source": "106.webp",
+      "source_sha256": "2b5229d4ca5304eb6e55ad8a3ea5d82fcbf8c6f733666b1752618e69268961f6"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.9223591369579076,
+        "dominant_blur_angle_deg": 12.488987146913175,
+        "global_lap_var": 0.00042383732270614245,
+        "motion_anisotropy_score": 0.8948794054312371,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "33a40fba70800deb93fc7e32844fbc43cc8f54c45a88342b535d8aa42ce1bd34",
+      "source": "107.webp",
+      "source_sha256": "42fb99b70f5780ceb6f2866040c4905ebdae70738dbd882abd98801215fb4d38"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.083443606024341,
+        "dominant_blur_angle_deg": 171.35254348786475,
+        "global_lap_var": 1.5574916431406056e-05,
+        "motion_anisotropy_score": 0.4344537976774861,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "b1be2a6e970e8a482d765e41313d284f67f0b92d53ff9ca4c7f7469de08605b1",
+      "source": "107.webp",
+      "source_sha256": "42fb99b70f5780ceb6f2866040c4905ebdae70738dbd882abd98801215fb4d38"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.944583120469281,
+        "dominant_blur_angle_deg": 18.0526422675581,
+        "global_lap_var": 0.0005495999755287531,
+        "motion_anisotropy_score": 0.8135720464151381,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "826c70d91a426eefc558f2ccb7dbbaccf7a76e40f3a96dc15b8df1699435cd1c",
+      "source": "108.webp",
+      "source_sha256": "0370b4858bea113a6ad3e0a7182f844a0c72d1ae8334a5ff1e32d2889fdda0ee"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.306663944854543,
+        "dominant_blur_angle_deg": 67.43891648510224,
+        "global_lap_var": 1.610967692369257e-05,
+        "motion_anisotropy_score": 0.3213057087155278,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "2e1d738fb35dccabcde29a6fd22f0167139f80a5ddefd3d5eb537b7453029ad7",
+      "source": "108.webp",
+      "source_sha256": "0370b4858bea113a6ad3e0a7182f844a0c72d1ae8334a5ff1e32d2889fdda0ee"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.8007831614714761,
+        "dominant_blur_angle_deg": 13.181312280043443,
+        "global_lap_var": 0.0003762153453115378,
+        "motion_anisotropy_score": 0.8101689589023536,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "f748288f5c1b77f2f7feb153e8ece4f16ddaa2026f93eb8f155a1becb195fe38",
+      "source": "109.webp",
+      "source_sha256": "c626d025e1bede6d5f0ca28da059a676c2d48ba8bec6fc8777bb6dfab2a6d1a7"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.974684615601028,
+        "dominant_blur_angle_deg": 112.27336079419271,
+        "global_lap_var": 9.259658440080566e-06,
+        "motion_anisotropy_score": 0.1762532760199966,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "8ea3368105e216b9eed628fc3e9a221627ee1f242ad1c422bc4eb8786a3659fd",
+      "source": "109.webp",
+      "source_sha256": "c626d025e1bede6d5f0ca28da059a676c2d48ba8bec6fc8777bb6dfab2a6d1a7"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.6571955664333146,
+        "dominant_blur_angle_deg": 11.827705305752701,
+        "global_lap_var": 0.0011802020910949046,
+        "motion_anisotropy_score": 0.7848435819583629,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "f1edcd4d6cb711791731a2b05494d905ba2482a06d4e553dac3ce63ef09db02e",
+      "source": "110.webp",
+      "source_sha256": "1ad3317ac42c65df5c2ba5680ff9d022d06c8fe7db273393263f068052da3c36"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.213610824931108,
+        "dominant_blur_angle_deg": 147.1919633957664,
+        "global_lap_var": 1.3785534996973783e-05,
+        "motion_anisotropy_score": 0.14773625831944076,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "067548e524db6c374dad9a52e592579cfc5d565d80667d4411a936d926104852",
+      "source": "110.webp",
+      "source_sha256": "1ad3317ac42c65df5c2ba5680ff9d022d06c8fe7db273393263f068052da3c36"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.6145208159147934,
+        "dominant_blur_angle_deg": 18.581719841197355,
+        "global_lap_var": 0.0013612336368084938,
+        "motion_anisotropy_score": 0.6925309550282545,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "98fd32c63dd65ef5770def1be947c05a29c7b86da3c7c12accefe10f4cdf21e8",
+      "source": "111.webp",
+      "source_sha256": "158750e1d0345c1ae324fac1ac26f5239172f1d98b4b9203435ac444eae0249b"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.1909600732720778,
+        "dominant_blur_angle_deg": 99.19548330844123,
+        "global_lap_var": 2.3781583447957734e-05,
+        "motion_anisotropy_score": 0.4696143097548698,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "1722e663ace2c4f421f6786107aa2038c07a0ad0ce62a8303618ec5ac437cfa6",
+      "source": "111.webp",
+      "source_sha256": "158750e1d0345c1ae324fac1ac26f5239172f1d98b4b9203435ac444eae0249b"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.6995189604877501,
+        "dominant_blur_angle_deg": 16.769130906214443,
+        "global_lap_var": 0.0010023347470430864,
+        "motion_anisotropy_score": 0.8347933667206282,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "d3e9997d216886a00d21c46feab41e4798856a17ad55decb0eecb44b9b628d41",
+      "source": "112.webp",
+      "source_sha256": "9b74222759ecf89268d013871bcb9f3c50ee4b22f3b85b3b1a8098c48d4c6c7b"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.516833486416016,
+        "dominant_blur_angle_deg": 146.64414080296345,
+        "global_lap_var": 2.320273883919373e-05,
+        "motion_anisotropy_score": 0.4158883447555943,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "3469ccba2e2815934697bc381bdff202ec0a778906eeaaf006a119533376d86c",
+      "source": "112.webp",
+      "source_sha256": "9b74222759ecf89268d013871bcb9f3c50ee4b22f3b85b3b1a8098c48d4c6c7b"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.8349857891965937,
+        "dominant_blur_angle_deg": 13.976335683580473,
+        "global_lap_var": 0.0015544120319833084,
+        "motion_anisotropy_score": 0.8336729888887511,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "51ff11273863e3694e3ab623c3bd23d2bafa2476717c8e3281a560234c6f0b3d",
+      "source": "113.webp",
+      "source_sha256": "2fa8c3c90cb5077f2d549c259ef9e0c817bf0105e888b92295c34c1c48986953"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.5029012934611465,
+        "dominant_blur_angle_deg": 115.39457373759774,
+        "global_lap_var": 4.366078345329779e-05,
+        "motion_anisotropy_score": 0.0669702917426884,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "0059036d5f12c2b9c93624d1973dcca066dc9d6253d8ad45245f4248704109c4",
+      "source": "113.webp",
+      "source_sha256": "2fa8c3c90cb5077f2d549c259ef9e0c817bf0105e888b92295c34c1c48986953"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.777697249860774,
+        "dominant_blur_angle_deg": 13.265251801938135,
+        "global_lap_var": 0.0004289704500120072,
+        "motion_anisotropy_score": 0.7300709383939011,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "6d06131f811c2af218503332dddb2ee508d23c6ea975024d43c09b0c69106d88",
+      "source": "114.webp",
+      "source_sha256": "0b1960caf35381fbc2cc6f346f39bc5c99243e9c9c9760abb689de99a5e6ae86"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.2094218905036542,
+        "dominant_blur_angle_deg": 100.07377903306667,
+        "global_lap_var": 1.3874724325812562e-05,
+        "motion_anisotropy_score": 0.3493581585999552,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "342da5646360f6d8a0628c84e30d5acf504580fab7aa705edd9a22f20970d0e1",
+      "source": "114.webp",
+      "source_sha256": "0b1960caf35381fbc2cc6f346f39bc5c99243e9c9c9760abb689de99a5e6ae86"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 1.0181717113913766,
+        "dominant_blur_angle_deg": 19.02262482019013,
+        "global_lap_var": 0.0002602819700816961,
+        "motion_anisotropy_score": 0.9130645805738483,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "c2fb62b736f7d183dd02e48c1bb9a2d1cb5d0daefd0c869d0f609dd8c0cfdf57",
+      "source": "115.webp",
+      "source_sha256": "2e6b8be65e2e6ff026c89fd25f7b5b1abffede429a471d3bbdbaa13c82e03a6b"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.837308331769944,
+        "dominant_blur_angle_deg": 63.205196533632176,
+        "global_lap_var": 6.137482683866494e-06,
+        "motion_anisotropy_score": 0.25132329921761254,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "00decf5126f87e7f9b1dfc07ec37d4cb04d4a2c46af80bf025defad5328e4527",
+      "source": "115.webp",
+      "source_sha256": "2e6b8be65e2e6ff026c89fd25f7b5b1abffede429a471d3bbdbaa13c82e03a6b"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.6599523833379779,
+        "dominant_blur_angle_deg": 14.576868346214624,
+        "global_lap_var": 0.002931524486532746,
+        "motion_anisotropy_score": 0.8531348561471163,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "76355e01cb7e821f7002e3fa5841a874c4e9b97a2b93d26ad4e9cd9928daecd4",
+      "source": "116.webp",
+      "source_sha256": "9fdf1b70c8e6fa2c46b929faadd49d256390b614b2b8f63f30d913bef0cb73d4"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.5050313132162327,
+        "dominant_blur_angle_deg": 92.47206704710821,
+        "global_lap_var": 5.888944592695988e-05,
+        "motion_anisotropy_score": 0.10369097286449129,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "9ddbc4786d7c5bfdfef8bda929bbef6c47f41eaa3fc77e9c729a6125a9a06e72",
+      "source": "116.webp",
+      "source_sha256": "9fdf1b70c8e6fa2c46b929faadd49d256390b614b2b8f63f30d913bef0cb73d4"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.928256645925371,
+        "dominant_blur_angle_deg": 13.687885697185948,
+        "global_lap_var": 8.799646845053302e-05,
+        "motion_anisotropy_score": 0.9109299245613652,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "040e99060cb81e321fd28308bab72ec23e2b1f85601c07f00d831f0b1300bd02",
+      "source": "117.webp",
+      "source_sha256": "d0b16ced19b187f12864ada8fe5b46b7f24385bcef0cbd4882510e6e887d7d02"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.424237750347869,
+        "dominant_blur_angle_deg": 3.8384163445925594,
+        "global_lap_var": 2.5722392133958337e-06,
+        "motion_anisotropy_score": 0.4836599732572966,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "ff0e32aafca01eeb71927298f4f3d8fa0cbc0ff03ee9d868683038caf58441e4",
+      "source": "117.webp",
+      "source_sha256": "d0b16ced19b187f12864ada8fe5b46b7f24385bcef0cbd4882510e6e887d7d02"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.7968953720597975,
+        "dominant_blur_angle_deg": 14.187862922880143,
+        "global_lap_var": 0.0015260674080471391,
+        "motion_anisotropy_score": 0.7380000229912529,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "7d71085c45e6936ccc4e800b19d921cda8c3c91f8d5d1dfdb24033d08bd59ac6",
+      "source": "118.webp",
+      "source_sha256": "9be9c9fb2c5ad95075a02d74cbc001f20aa19472ec947d3bfeb51e69a2b166ad"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 2.96172654331237,
+        "dominant_blur_angle_deg": 98.28827805815482,
+        "global_lap_var": 5.028013456324263e-05,
+        "motion_anisotropy_score": 0.325139288089611,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "dc292fc3c2c3c0661dc5e7b61b5fb235b1721b5ac8a119b9fff824ef218e07d8",
+      "source": "118.webp",
+      "source_sha256": "9be9c9fb2c5ad95075a02d74cbc001f20aa19472ec947d3bfeb51e69a2b166ad"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.7543612468418918,
+        "dominant_blur_angle_deg": 14.363603125272874,
+        "global_lap_var": 0.00015730598797609509,
+        "motion_anisotropy_score": 0.7167399401054134,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "9d7012eb5087b8f71a1333157c49fc4f3db9212772e68d1fe00ab65b4444a4d0",
+      "source": "119.webp",
+      "source_sha256": "8240045f2a4616b016ab4787e6daeaf4c96f831b5e85ac254d35082a93f36ec6"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 2.9982570828856883,
+        "dominant_blur_angle_deg": 93.28387470116425,
+        "global_lap_var": 7.941116257371164e-06,
+        "motion_anisotropy_score": 0.4493329524683838,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "1617322d6b4288960a33f473c3768b65f6d38d450cc5dde757bee2851ea53541",
+      "source": "119.webp",
+      "source_sha256": "8240045f2a4616b016ab4787e6daeaf4c96f831b5e85ac254d35082a93f36ec6"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 0.7942363280196196,
+        "dominant_blur_angle_deg": 15.072515268811443,
+        "global_lap_var": 0.00035393550877557835,
+        "motion_anisotropy_score": 0.7482399693028268,
+        "motion_class": "directional_shutter_drag"
+      },
+      "expected": "directional_shutter_drag",
+      "intervention_sha256": "cc405f87c669cde4947c77108e2d2507facbf05a0db32978c48494ca04507701",
+      "source": "120.webp",
+      "source_sha256": "7ceb2f88c1d790730a25616840212eed2c789514293834877b72f912ddcf655e"
+    },
+    {
+      "correct": true,
+      "estimate": {
+        "blur_length_px": 3.1228848971845387,
+        "dominant_blur_angle_deg": 98.40097445400842,
+        "global_lap_var": 9.457550539326056e-06,
+        "motion_anisotropy_score": 0.31544037063181285,
+        "motion_class": "unintentional_defocus"
+      },
+      "expected": "unintentional_defocus",
+      "intervention_sha256": "00583f4de8bd30c1ca10b6b0a24a8808ffaa674749ed72dce53a27dee9fee480",
+      "source": "120.webp",
+      "source_sha256": "7ceb2f88c1d790730a25616840212eed2c789514293834877b72f912ddcf655e"
+    }
+  ],
+  "scope": "OP-02 only, interventions on real photographic content with known added kernels",
+  "selection": "held out 101-120",
+  "units": "linear luminance; longest sampled image dimension 768 pixels; production multiwindow in intervention pixel space"
+}

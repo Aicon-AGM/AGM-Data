@@ -1,0 +1,181 @@
+name: agm-tagger
+
+x-service: &service
+  restart: unless-stopped
+  networks: [backend]
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+
+x-health: &health
+  interval: 5s
+  timeout: 4s
+  retries: 24
+  start_period: 10s
+
+x-store-build: &store-build
+  context: ./infra
+  dockerfile: minio.Dockerfile
+
+services:
+  postgres:
+    <<: *service
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    environment:
+      POSTGRES_USER: agm
+      POSTGRES_DB: agm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run infra/init_env.py}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./infra/workbench.sql:/docker-entrypoint-initdb.d/10-workbench.sql:ro
+    healthcheck:
+      <<: *health
+      test: [CMD, pg_isready, -U, agm, -d, agm]
+
+  redis:
+    <<: *service
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?run infra/init_env.py}
+    command: [sh, -ec, 'exec docker-entrypoint.sh redis-server --appendonly yes --requirepass "$$REDISCLI_AUTH"']
+    volumes: [redis:/data]
+    healthcheck:
+      <<: *health
+      test: [CMD, redis-cli, ping]
+
+  minio:
+    <<: *service
+    build: *store-build
+    command: [server, /data, --console-address, ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?run infra/init_env.py}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?run infra/init_env.py}
+      MINIO_REGION_NAME: us-east-1
+    networks: [backend, access]
+    ports: ["127.0.0.1:19000:9000"]
+    volumes: [minio:/data]
+    healthcheck:
+      <<: *health
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:9000/minio/health/ready]
+
+  minio-init:
+    build: *store-build
+    networks: [backend]
+    entrypoint: ["/bin/sh", "/init/minio_init.sh"]
+    depends_on:
+      minio: {condition: service_healthy}
+    volumes: [./infra:/init:ro]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?run infra/init_env.py}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?run infra/init_env.py}
+      AGM_S3_USER: ${AGM_S3_USER:?run infra/init_env.py}
+      AGM_S3_PASSWORD: ${AGM_S3_PASSWORD:?run infra/init_env.py}
+      IMGPROXY_S3_USER: ${IMGPROXY_S3_USER:?run infra/init_env.py}
+      IMGPROXY_S3_PASSWORD: ${IMGPROXY_S3_PASSWORD:?run infra/init_env.py}
+
+  qdrant:
+    profiles: [full]
+    <<: *service
+    image: qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?run infra/init_env.py}
+    volumes: [qdrant:/qdrant/storage]
+    healthcheck:
+      <<: *health
+      test: [CMD, /bin/bash, -ec, "exec 3<>/dev/tcp/127.0.0.1/6333; printf 'GET /readyz HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3; read -r line <&3; [[ $$line == *' 200 '* ]]"]
+
+  qdrant-init:
+    profiles: [full]
+    image: python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+    networks: [backend]
+    command: [python, -B, /init/qdrant_init.py]
+    depends_on:
+      qdrant: {condition: service_healthy}
+    volumes: [./infra:/init:ro]
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_API_KEY: ${QDRANT_API_KEY:?run infra/init_env.py}
+      AGM_STYLE_VECTOR_SIZE: ${AGM_STYLE_VECTOR_SIZE:-768}
+
+  imgproxy:
+    <<: *service
+    image: darthsim/imgproxy:v3.30.1@sha256:3b709e4a0e5e8e0e959b556b7031229202b4b8e7e7d955c517ea7abed68ee34d
+    depends_on:
+      minio-init: {condition: service_completed_successfully}
+    networks: [backend, access]
+    ports: ["127.0.0.1:18081:8080"]
+    environment:
+      IMGPROXY_KEY: ${IMGPROXY_KEY:?run infra/init_env.py}
+      IMGPROXY_SALT: ${IMGPROXY_SALT:?run infra/init_env.py}
+      IMGPROXY_USE_S3: "true"
+      IMGPROXY_S3_ENDPOINT: http://minio:9000
+      IMGPROXY_S3_REGION: us-east-1
+      IMGPROXY_ALLOWED_SOURCES: s3://agm-assets/
+      AWS_ACCESS_KEY_ID: ${IMGPROXY_S3_USER:?run infra/init_env.py}
+      AWS_SECRET_ACCESS_KEY: ${IMGPROXY_S3_PASSWORD:?run infra/init_env.py}
+    healthcheck:
+      <<: *health
+      test: [CMD, imgproxy, health]
+
+  temporal:
+    profiles: [full]
+    <<: *service
+    image: temporalio/auto-setup:1.29.1@sha256:5b3502a3b685f9eff1b925af90c57c9e3dbeccbef367cc28a2a9712c63379312
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      DB: postgres12
+      DB_PORT: "5432"
+      POSTGRES_SEEDS: postgres
+      POSTGRES_USER: agm
+      POSTGRES_PWD: ${POSTGRES_PASSWORD:?run infra/init_env.py}
+      DBNAME: temporal
+      VISIBILITY_DBNAME: temporal_visibility
+      DEFAULT_NAMESPACE: default
+      BIND_ON_IP: "0.0.0.0"
+      TEMPORAL_ADDRESS: "127.0.0.1:7233"
+    healthcheck:
+      <<: *health
+      test: [CMD, temporal, operator, cluster, health, --address, "127.0.0.1:7233"]
+
+  api:
+    <<: *service
+    build: .
+    init: true
+    depends_on:
+      minio-init: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      imgproxy: {condition: service_healthy}
+    ports: ["127.0.0.1:8000:8000"]
+    networks: [backend, access]
+    environment:
+      AGM_IMPORT_ROOT: /data/import
+      AGM_DATA_ROOT: /data/state
+      AGM_SINGLE_WORKBENCH: ${AGM_SINGLE_WORKBENCH:-0}
+      AGM_S3_ENDPOINT: http://minio:9000
+      AGM_S3_PUBLIC_ENDPOINT: http://127.0.0.1:19000
+      AGM_S3_BUCKET: agm-assets
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: ${AGM_S3_USER:?run infra/init_env.py}
+      AWS_SECRET_ACCESS_KEY: ${AGM_S3_PASSWORD:?run infra/init_env.py}
+    volumes:
+      - type: bind
+        source: ${AGM_IMPORT_HOST:-./imports}
+        target: /data/import
+        read_only: true
+        bind: {create_host_path: false}
+      - api-state:/data/state
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3).read()"]
+
+networks:
+  backend: {internal: true}
+  access: {}
+volumes:
+  api-state: {}
+  postgres: {}
+  redis: {}
+  minio: {}
+  qdrant: {}

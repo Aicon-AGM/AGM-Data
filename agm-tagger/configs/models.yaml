@@ -1,0 +1,14 @@
+# Model roles recorded at M1. Installing the HTTP service never loads weights.
+cold_start:
+  mode: cold_start_single
+  profile: cold_start_qwen35_9b
+  model_id: Qwen/Qwen3.5-9B
+  inference_protocol: /v1/chat/completions
+  routine_thinking: false
+  zoom_review_thinking: true
+distillation:
+  profile: tagger_8b_distilled
+  student_base: Qwen/Qwen3.5-9B
+  checkpoint: null
+final_consensus:
+  teachers: []

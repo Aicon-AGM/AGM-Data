@@ -1,0 +1,37 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "image_uri": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Image Uri",
+      "type": "string"
+    },
+    "runtime_seed": {
+      "minimum": 0,
+      "title": "Runtime Seed",
+      "type": "integer"
+    },
+    "upstream_artifacts": {
+      "additionalProperties": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Upstream Artifacts",
+      "type": "object"
+    }
+  },
+  "required": [
+    "asset_id",
+    "image_uri",
+    "runtime_seed"
+  ],
+  "title": "L1OperatorInput",
+  "type": "object"
+}

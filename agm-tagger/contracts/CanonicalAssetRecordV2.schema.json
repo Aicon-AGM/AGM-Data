@@ -1,0 +1,1542 @@
+{
+  "$defs": {
+    "AntiCheatFlags": {
+      "additionalProperties": false,
+      "properties": {
+        "cheat_bg_only_tinting": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cheat Bg Only Tinting"
+        },
+        "cheat_cutout_pasting": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cheat Cutout Pasting"
+        },
+        "cheat_hand_hiding": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cheat Hand Hiding"
+        },
+        "cheat_reference_plagiarism": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cheat Reference Plagiarism"
+        }
+      },
+      "title": "AntiCheatFlags",
+      "type": "object"
+    },
+    "CanonicalPercentiles": {
+      "additionalProperties": false,
+      "properties": {
+        "p02": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P02",
+          "type": "number"
+        },
+        "p10": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P10"
+        },
+        "p50": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P50",
+          "type": "number"
+        },
+        "p90": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P90"
+        },
+        "p98": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P98",
+          "type": "number"
+        }
+      },
+      "required": [
+        "p02",
+        "p50",
+        "p98"
+      ],
+      "title": "CanonicalPercentiles",
+      "type": "object"
+    },
+    "ConflictFlag": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "minProperties": 1,
+          "title": "Evidence",
+          "type": "object"
+        },
+        "rule_id": {
+          "pattern": "^C-(0[1-9]|1[0-9]|2[0-8])$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "BLOCK_TO_HUMAN",
+            "AUTO_FIX_AND_LOG"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "severity",
+        "evidence"
+      ],
+      "title": "ConflictFlag",
+      "type": "object"
+    },
+    "DataHygiene": {
+      "additionalProperties": false,
+      "properties": {
+        "has_magazine_typography": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Has Magazine Typography"
+        },
+        "has_watermark": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Has Watermark"
+        },
+        "split_lock": {
+          "anyOf": [
+            {
+              "enum": [
+                "train",
+                "val",
+                "blind_heldout_eval"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Split Lock"
+        }
+      },
+      "title": "DataHygiene",
+      "type": "object"
+    },
+    "Directorial": {
+      "additionalProperties": false,
+      "properties": {
+        "camera_elevation": {
+          "anyOf": [
+            {
+              "enum": [
+                "worm_eye_low",
+                "waist_level_fashion",
+                "eye_level",
+                "high_angle_overhead"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Camera Elevation"
+        },
+        "framing_grammar": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "center_monumental",
+                  "rule_of_thirds_asymmetric",
+                  "cropped_head_editorial",
+                  "negative_space_dominant",
+                  "dutch_angle_tension",
+                  "foreground_occlusion_frame"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Framing Grammar"
+        },
+        "gaze_direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "direct_piercing_lens",
+                "averted_off_frame",
+                "downcast_introspective",
+                "eyes_closed_or_obscured"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gaze Direction"
+        },
+        "look_spec_card_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Look Spec Card Id"
+        },
+        "material_light_interactions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/MaterialRegion"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Light Interactions"
+        },
+        "pose_energy": {
+          "anyOf": [
+            {
+              "enum": [
+                "static_sculptural",
+                "editorial_contraposto",
+                "mid_stride_kinetic",
+                "candid_unposed",
+                "reclining_draped"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pose Energy"
+        },
+        "set_complexity": {
+          "anyOf": [
+            {
+              "enum": [
+                "seamless_studio_backdrop",
+                "architectural_minimal",
+                "lived_in_interior",
+                "urban_street_night",
+                "natural_landscape_raw"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Set Complexity"
+        },
+        "shot_scale": {
+          "anyOf": [
+            {
+              "enum": [
+                "extreme_closeup",
+                "closeup_portrait",
+                "medium_bust",
+                "three_quarter_fashion",
+                "full_body_lookbook",
+                "environmental_wide"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shot Scale"
+        },
+        "subject_area_ratio": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject Area Ratio"
+        }
+      },
+      "title": "Directorial",
+      "type": "object"
+    },
+    "GroundedContent": {
+      "additionalProperties": false,
+      "properties": {
+        "caption_destylized_pure": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Caption Destylized Pure",
+          "type": "string"
+        },
+        "caption_edit_delta": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption Edit Delta"
+        },
+        "caption_optical_structured": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Caption Optical Structured",
+          "type": "string"
+        },
+        "cross_layer_conflict_flags": {
+          "items": {
+            "$ref": "#/$defs/ConflictFlag"
+          },
+          "title": "Cross Layer Conflict Flags",
+          "type": "array"
+        },
+        "grounded_entities": {
+          "items": {
+            "$ref": "#/$defs/GroundedEntity"
+          },
+          "title": "Grounded Entities",
+          "type": "array"
+        },
+        "hallucination_rejected_tokens": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Hallucination Rejected Tokens",
+          "type": "array"
+        }
+      },
+      "required": [
+        "caption_destylized_pure",
+        "caption_optical_structured",
+        "grounded_entities",
+        "hallucination_rejected_tokens",
+        "cross_layer_conflict_flags"
+      ],
+      "title": "GroundedContent",
+      "type": "object"
+    },
+    "GroundedEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox_norm": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Bbox Norm",
+          "type": "array"
+        },
+        "conf": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Conf",
+          "type": "number"
+        },
+        "phrase": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Phrase",
+          "type": "string"
+        },
+        "verified_by": {
+          "enum": [
+            "op06_direct",
+            "zoom_reverified"
+          ],
+          "title": "Verified By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "phrase",
+        "bbox_norm",
+        "conf",
+        "verified_by"
+      ],
+      "title": "GroundedEntity",
+      "type": "object"
+    },
+    "HandAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox_norm": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Bbox Norm",
+          "type": "array"
+        },
+        "hand_idx": {
+          "minimum": 0,
+          "title": "Hand Idx",
+          "type": "integer"
+        },
+        "local_blur_ratio": {
+          "minimum": 0,
+          "title": "Local Blur Ratio",
+          "type": "number"
+        },
+        "reason": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reason",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "U",
+            "NA"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hand_idx",
+        "bbox_norm",
+        "state",
+        "reason",
+        "local_blur_ratio"
+      ],
+      "title": "HandAssessment",
+      "type": "object"
+    },
+    "IntegrityAndScores": {
+      "additionalProperties": false,
+      "properties": {
+        "aesthetic_52attr_score": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aesthetic 52Attr Score"
+        },
+        "anti_cheat_flags": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AntiCheatFlags"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "hand_assessment": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/HandAssessment"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hand Assessment"
+        },
+        "importance_weight_lambda": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Importance Weight Lambda"
+        },
+        "judger_27b_pq_score": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Judger 27B Pq Score"
+        },
+        "review_provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReviewProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "IntegrityAndScores",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Lineage": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at_utc": {
+          "format": "date-time",
+          "title": "Created At Utc",
+          "type": "string"
+        },
+        "model_identity_cluster_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Identity Cluster Id"
+        },
+        "parent_asset_ids": {
+          "items": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Parent Asset Ids",
+          "type": "array"
+        },
+        "photographer_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Photographer Id"
+        },
+        "pipeline_git_sha": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{7,64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pipeline Git Sha"
+        },
+        "shoot_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Shoot Id",
+          "type": "string"
+        },
+        "source_type": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Type",
+          "type": "string"
+        },
+        "synthesis_track": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Synthesis Track"
+        }
+      },
+      "required": [
+        "source_type",
+        "shoot_id",
+        "created_at_utc"
+      ],
+      "title": "Lineage",
+      "type": "object"
+    },
+    "MaterialRegion": {
+      "additionalProperties": false,
+      "properties": {
+        "region_bbox_norm": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Region Bbox Norm",
+          "type": "array"
+        },
+        "tag": {
+          "enum": [
+            "backlit_sheer_translucency",
+            "velvet_light_absorption",
+            "patent_leather_specular",
+            "metallic_anisotropic_sheen",
+            "wet_skin_micro_specular",
+            "matte_wool_micro_texture"
+          ],
+          "title": "Tag",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tag",
+        "region_bbox_norm"
+      ],
+      "title": "MaterialRegion",
+      "type": "object"
+    },
+    "MediaMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_bucket": {
+          "enum": [
+            "1:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "9:16",
+            "16:9"
+          ],
+          "title": "Aspect Bucket",
+          "type": "string"
+        },
+        "aspect_ratio_relative_error": {
+          "title": "Aspect Ratio Relative Error",
+          "type": "number"
+        },
+        "color_space": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color Space"
+        },
+        "exif_raw": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/JsonValue"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exif Raw"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "megapixels": {
+          "exclusiveMinimum": 0,
+          "title": "Megapixels",
+          "type": "number"
+        },
+        "uri_depth_exr": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uri Depth Exr"
+        },
+        "uri_masks_parquet": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uri Masks Parquet"
+        },
+        "uri_original": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Uri Original",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "uri_original",
+        "width",
+        "height",
+        "aspect_bucket",
+        "aspect_ratio_relative_error",
+        "megapixels"
+      ],
+      "title": "MediaMeta",
+      "type": "object"
+    },
+    "OpticalPhysics": {
+      "additionalProperties": false,
+      "properties": {
+        "cct_kelvin_est": {
+          "anyOf": [
+            {
+              "maximum": 12000,
+              "minimum": 1800,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cct Kelvin Est"
+        },
+        "chroma_luma_noise_ratio": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chroma Luma Noise Ratio"
+        },
+        "chroma_std": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chroma Std"
+        },
+        "color_grading_class": {
+          "anyOf": [
+            {
+              "enum": [
+                "neutral_balanced",
+                "monochrome_bw",
+                "warm_amber_overall",
+                "cool_cyan_overall",
+                "split_warm_hl_cool_sh",
+                "split_cool_hl_warm_sh",
+                "cross_processed_green_cyan",
+                "tinted_monochrome"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color Grading Class"
+        },
+        "controlled_degradation_exemptions": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Controlled Degradation Exemptions"
+        },
+        "dof_bucket": {
+          "anyOf": [
+            {
+              "enum": [
+                "deep_all_focus",
+                "moderate_dof",
+                "shallow_bokeh",
+                "tilt_shift_selective",
+                "soft_focus_lens"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dof Bucket"
+        },
+        "dominant_blur_angle_deg": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 180,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dominant Blur Angle Deg"
+        },
+        "est_bokeh_radius_px": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Est Bokeh Radius Px"
+        },
+        "fg_bg_depth_sep": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fg Bg Depth Sep"
+        },
+        "focal_bucket": {
+          "anyOf": [
+            {
+              "enum": [
+                "ultra_wide(<24)",
+                "wide(24-35)",
+                "standard(35-70)",
+                "portrait_tele(70-105)",
+                "compressed_tele(>=105)"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Focal Bucket"
+        },
+        "focal_equiv_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Focal Equiv Mm"
+        },
+        "grain_class": {
+          "anyOf": [
+            {
+              "enum": [
+                "clean_digital_medium_format",
+                "fine_35mm_luma_grain",
+                "coarse_pushed_film_grain",
+                "halation_bloom",
+                "subtle_lens_flare",
+                "chromatic_aberration",
+                "digital_banding_artifact"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grain Class"
+        },
+        "halation_score": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Halation Score"
+        },
+        "highlight_lab_ab": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Highlight Lab Ab"
+        },
+        "is_monochrome_hard": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Monochrome Hard"
+        },
+        "key_light_azimuth_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key Light Azimuth Deg"
+        },
+        "key_light_elevation_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key Light Elevation Deg"
+        },
+        "key_to_fill_ratio_ev": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key To Fill Ratio Ev"
+        },
+        "light_quality": {
+          "anyOf": [
+            {
+              "enum": [
+                "hard_direct_sun",
+                "hard_studio_spot",
+                "hard_on_camera_flash",
+                "soft_diffused_window",
+                "soft_overcast_wrap",
+                "rim_backlight_halo",
+                "mixed_practical_ambient"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Light Quality"
+        },
+        "luma_percentiles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CanonicalPercentiles"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "midtone_lab_ab": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Midtone Lab Ab"
+        },
+        "motion_anisotropy_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motion Anisotropy Score"
+        },
+        "motion_class": {
+          "anyOf": [
+            {
+              "enum": [
+                "frozen_crisp",
+                "subtle_kinetic_edge",
+                "directional_shutter_drag",
+                "panning_subject_sharp",
+                "long_exposure_ghosting",
+                "unintentional_defocus"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motion Class"
+        },
+        "shadow_lab_ab": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shadow Lab Ab"
+        },
+        "tone_curve_class": {
+          "anyOf": [
+            {
+              "enum": [
+                "high_key_airy",
+                "low_key_chiaroscuro",
+                "filmic_s_curve",
+                "lifted_matte_blacks",
+                "bleached_overexposed_hl",
+                "flat_neutral_log"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tone Curve Class"
+        },
+        "tone_mapping_strategy": {
+          "anyOf": [
+            {
+              "enum": [
+                "fixed_physical_together",
+                "scene_auto_separate",
+                "hdr_compressed_editorial"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tone Mapping Strategy"
+        }
+      },
+      "title": "OpticalPhysics",
+      "type": "object"
+    },
+    "ReviewProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "adjudicator_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adjudicator Id"
+        },
+        "fleiss_kappa": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fleiss Kappa"
+        },
+        "reviewed_at_utc": {
+          "format": "date-time",
+          "title": "Reviewed At Utc",
+          "type": "string"
+        },
+        "tier": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tier",
+        "reviewed_at_utc"
+      ],
+      "title": "ReviewProvenance",
+      "type": "object"
+    },
+    "VectorRefs": {
+      "additionalProperties": false,
+      "properties": {
+        "ada_dinov2_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ada Dinov2 Id"
+        },
+        "face_identity_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Face Identity Ids"
+        },
+        "pos_free_style_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pos Free Style Id"
+        },
+        "scene_dedup_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scene Dedup Id"
+        }
+      },
+      "title": "VectorRefs",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "data_hygiene": {
+      "$ref": "#/$defs/DataHygiene"
+    },
+    "layer1_optical_physics": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OpticalPhysics"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "layer2_directorial": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Directorial"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "layer3_content_grounded": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GroundedContent"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "layer4_integrity_and_scores": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/IntegrityAndScores"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "lineage": {
+      "$ref": "#/$defs/Lineage"
+    },
+    "media_meta": {
+      "$ref": "#/$defs/MediaMeta"
+    },
+    "schema_version": {
+      "const": "agm.asset.v2.0",
+      "default": "agm.asset.v2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "default": "INGESTED",
+      "enum": [
+        "INGESTED",
+        "L1_RUNNING",
+        "L1_DONE",
+        "L2_RUNNING",
+        "RULE_CHECKED",
+        "AUTO_VERIFIED",
+        "NEEDS_EXPERT_REVIEW",
+        "EXPERT_LOCKED",
+        "REJECTED",
+        "FAILED_DLQ"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "vector_refs": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VectorRefs"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "asset_id",
+    "lineage",
+    "media_meta"
+  ],
+  "title": "CanonicalAssetRecordV2",
+  "type": "object"
+}

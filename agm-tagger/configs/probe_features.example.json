@@ -1,0 +1,30 @@
+{
+  "OP-08": {
+    "device": "cuda:0",
+    "model_dir": "/models/agm/dinov2-large"
+  },
+  "OP-09": {
+    "device": "cuda:0",
+    "checkpoint": "/models/agm/CSD-ViT-L/pytorch_model.bin",
+    "backend_version": "tomg-group-umd/CSD-ViT-L@5bc26a6f/style768"
+  },
+  "OP-10": {
+    "device": "cuda:0",
+    "scene_model_dir": "/models/agm/dinov2-base",
+    "sscd_checkpoint": "/models/agm/sscd_disc_mixup.torchscript.pt",
+    "insightface_root": "/models/agm/insightface",
+    "insightface_pack": "buffalo_l"
+  },
+  "OP-11": {},
+  "OP-12": {
+    "device": "cpu",
+    "detection_name": "PP-OCRv4_server_det",
+    "recognition_name": "PP-OCRv4_server_rec",
+    "detection_dir": "/models/agm/PP-OCRv4_server_det",
+    "recognition_dir": "/models/agm/PP-OCRv4_server_rec",
+    "exif_backend": "pillow",
+    "pattern_min_confidence": 0.9,
+    "magazine_patterns": [],
+    "watermark_patterns": []
+  }
+}

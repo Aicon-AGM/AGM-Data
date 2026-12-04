@@ -1,0 +1,66 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "bbox_norm": {
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      ],
+      "title": "Bbox Norm",
+      "type": "array"
+    },
+    "conf": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Conf",
+      "type": "number"
+    },
+    "mask_iou": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Mask Iou"
+    },
+    "phrase": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Phrase",
+      "type": "string"
+    }
+  },
+  "required": [
+    "phrase",
+    "bbox_norm",
+    "conf",
+    "mask_iou"
+  ],
+  "title": "GroundingDetection",
+  "type": "object"
+}

@@ -1,0 +1,190 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "camera_elevation": {
+      "anyOf": [
+        {
+          "enum": [
+            "worm_eye_low",
+            "waist_level_fashion",
+            "eye_level",
+            "high_angle_overhead"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Camera Elevation"
+    },
+    "framing_grammar": {
+      "anyOf": [
+        {
+          "items": {
+            "enum": [
+              "center_monumental",
+              "rule_of_thirds_asymmetric",
+              "cropped_head_editorial",
+              "negative_space_dominant",
+              "dutch_angle_tension",
+              "foreground_occlusion_frame"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Framing Grammar"
+    },
+    "gaze_direction": {
+      "anyOf": [
+        {
+          "enum": [
+            "direct_piercing_lens",
+            "averted_off_frame",
+            "downcast_introspective",
+            "eyes_closed_or_obscured"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Gaze Direction"
+    },
+    "light_quality": {
+      "anyOf": [
+        {
+          "enum": [
+            "hard_direct_sun",
+            "hard_studio_spot",
+            "hard_on_camera_flash",
+            "soft_diffused_window",
+            "soft_overcast_wrap",
+            "rim_backlight_halo",
+            "mixed_practical_ambient"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Light Quality"
+    },
+    "material_light_interactions": {
+      "anyOf": [
+        {
+          "items": {
+            "enum": [
+              "backlit_sheer_translucency",
+              "velvet_light_absorption",
+              "patent_leather_specular",
+              "metallic_anisotropic_sheen",
+              "wet_skin_micro_specular",
+              "matte_wool_micro_texture"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Material Light Interactions"
+    },
+    "motion_class": {
+      "anyOf": [
+        {
+          "enum": [
+            "frozen_crisp",
+            "subtle_kinetic_edge",
+            "directional_shutter_drag",
+            "panning_subject_sharp",
+            "long_exposure_ghosting",
+            "unintentional_defocus"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Motion Class"
+    },
+    "pose_energy": {
+      "anyOf": [
+        {
+          "enum": [
+            "static_sculptural",
+            "editorial_contraposto",
+            "mid_stride_kinetic",
+            "candid_unposed",
+            "reclining_draped"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Pose Energy"
+    },
+    "set_complexity": {
+      "anyOf": [
+        {
+          "enum": [
+            "seamless_studio_backdrop",
+            "architectural_minimal",
+            "lived_in_interior",
+            "urban_street_night",
+            "natural_landscape_raw"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Set Complexity"
+    },
+    "shot_scale": {
+      "anyOf": [
+        {
+          "enum": [
+            "extreme_closeup",
+            "closeup_portrait",
+            "medium_bust",
+            "three_quarter_fashion",
+            "full_body_lookbook",
+            "environmental_wide"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Shot Scale"
+    }
+  },
+  "required": [
+    "shot_scale",
+    "framing_grammar",
+    "camera_elevation",
+    "pose_energy",
+    "gaze_direction",
+    "set_complexity",
+    "material_light_interactions",
+    "light_quality",
+    "motion_class"
+  ],
+  "title": "EnumCall",
+  "type": "object"
+}

@@ -1,0 +1,36 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evidence": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "minProperties": 1,
+      "title": "Evidence",
+      "type": "object"
+    },
+    "rule_id": {
+      "pattern": "^C-(0[1-9]|1[0-9]|2[0-8])$",
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "BLOCK_TO_HUMAN",
+        "AUTO_FIX_AND_LOG"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rule_id",
+    "severity",
+    "evidence"
+  ],
+  "title": "ConflictFlag",
+  "type": "object"
+}

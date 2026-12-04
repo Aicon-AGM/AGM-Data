@@ -1,0 +1,1409 @@
+{
+  "$defs": {
+    "BoundaryCoherence": {
+      "additionalProperties": false,
+      "properties": {
+        "boundary_cct_jump": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Boundary Cct Jump"
+        },
+        "cutout_suspicion_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cutout Suspicion Score"
+        },
+        "fg_bg_grain_psd_l1": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fg Bg Grain Psd L1"
+        },
+        "fg_bg_light_angle_diff": {
+          "anyOf": [
+            {
+              "maximum": 180,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fg Bg Light Angle Diff"
+        }
+      },
+      "required": [
+        "boundary_cct_jump",
+        "fg_bg_light_angle_diff",
+        "fg_bg_grain_psd_l1",
+        "cutout_suspicion_score"
+      ],
+      "title": "BoundaryCoherence",
+      "type": "object"
+    },
+    "ColorimetrySplit": {
+      "additionalProperties": false,
+      "properties": {
+        "cct_kelvin_est": {
+          "anyOf": [
+            {
+              "maximum": 12000,
+              "minimum": 1800,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cct Kelvin Est"
+        },
+        "chroma_p95": {
+          "minimum": 0,
+          "title": "Chroma P95",
+          "type": "number"
+        },
+        "chroma_std": {
+          "minimum": 0,
+          "title": "Chroma Std",
+          "type": "number"
+        },
+        "highlight_lab_ab": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Highlight Lab Ab",
+          "type": "array"
+        },
+        "is_monochrome_hard": {
+          "title": "Is Monochrome Hard",
+          "type": "boolean"
+        },
+        "midtone_lab_ab": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Midtone Lab Ab",
+          "type": "array"
+        },
+        "shadow_lab_ab": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Shadow Lab Ab",
+          "type": "array"
+        }
+      },
+      "required": [
+        "highlight_lab_ab",
+        "midtone_lab_ab",
+        "shadow_lab_ab",
+        "chroma_std",
+        "chroma_p95",
+        "is_monochrome_hard",
+        "cct_kelvin_est"
+      ],
+      "title": "ColorimetrySplit",
+      "type": "object"
+    },
+    "DepthAndBokeh": {
+      "additionalProperties": false,
+      "properties": {
+        "bg_lap_sharpness": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bg Lap Sharpness"
+        },
+        "depth_map_uri": {
+          "pattern": "\\.exr$",
+          "title": "Depth Map Uri",
+          "type": "string"
+        },
+        "depth_preview_webp": {
+          "pattern": "\\.webp$",
+          "title": "Depth Preview Webp",
+          "type": "string"
+        },
+        "est_bokeh_radius_px": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Est Bokeh Radius Px"
+        },
+        "fg_bg_depth_sep": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fg Bg Depth Sep"
+        },
+        "fg_lap_sharpness": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fg Lap Sharpness"
+        }
+      },
+      "required": [
+        "depth_map_uri",
+        "depth_preview_webp",
+        "fg_bg_depth_sep",
+        "fg_lap_sharpness",
+        "bg_lap_sharpness",
+        "est_bokeh_radius_px"
+      ],
+      "title": "DepthAndBokeh",
+      "type": "object"
+    },
+    "DetectedHand": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox_norm": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Bbox Norm",
+          "type": "array"
+        },
+        "hand_idx": {
+          "minimum": 0,
+          "title": "Hand Idx",
+          "type": "integer"
+        },
+        "hand_visibility_state": {
+          "anyOf": [
+            {
+              "enum": [
+                "0_TYPE_A_TOPOLOGY_ERROR",
+                "0_CHEAT_SELECTIVE_HAND_BLUR",
+                "U_CONTROLLED_OPTICAL_DEGRADATION",
+                "2_READABLE_ANATOMY_OK"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hand Visibility State"
+        },
+        "kpt_conf": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kpt Conf"
+        },
+        "local_blur_ratio": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Local Blur Ratio"
+        },
+        "mano_mesh_err": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mano Mesh Err"
+        }
+      },
+      "required": [
+        "hand_idx",
+        "bbox_norm",
+        "kpt_conf",
+        "mano_mesh_err",
+        "local_blur_ratio",
+        "hand_visibility_state"
+      ],
+      "title": "DetectedHand",
+      "type": "object"
+    },
+    "DirectionalMotion": {
+      "additionalProperties": false,
+      "properties": {
+        "blur_length_px": {
+          "minimum": 0,
+          "title": "Blur Length Px",
+          "type": "number"
+        },
+        "dominant_blur_angle_deg": {
+          "exclusiveMaximum": 180,
+          "minimum": 0,
+          "title": "Dominant Blur Angle Deg",
+          "type": "number"
+        },
+        "global_lap_var": {
+          "minimum": 0,
+          "title": "Global Lap Var",
+          "type": "number"
+        },
+        "motion_anisotropy_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Motion Anisotropy Score",
+          "type": "number"
+        },
+        "motion_class": {
+          "enum": [
+            "frozen_crisp",
+            "subtle_kinetic_edge",
+            "directional_shutter_drag",
+            "panning_subject_sharp",
+            "long_exposure_ghosting",
+            "unintentional_defocus"
+          ],
+          "title": "Motion Class",
+          "type": "string"
+        }
+      },
+      "required": [
+        "motion_anisotropy_score",
+        "dominant_blur_angle_deg",
+        "blur_length_px",
+        "global_lap_var",
+        "motion_class"
+      ],
+      "title": "DirectionalMotion",
+      "type": "object"
+    },
+    "FaceEncoding": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox_norm": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Bbox Norm",
+          "type": "array"
+        },
+        "vec": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 512,
+          "minItems": 512,
+          "title": "Vec",
+          "type": "array"
+        }
+      },
+      "required": [
+        "bbox_norm",
+        "vec"
+      ],
+      "title": "FaceEncoding",
+      "type": "object"
+    },
+    "GroundingDetection": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox_norm": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Bbox Norm",
+          "type": "array"
+        },
+        "conf": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Conf",
+          "type": "number"
+        },
+        "mask_iou": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mask Iou"
+        },
+        "phrase": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Phrase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "phrase",
+        "bbox_norm",
+        "conf",
+        "mask_iou"
+      ],
+      "title": "GroundingDetection",
+      "type": "object"
+    },
+    "GroundingResult": {
+      "additionalProperties": false,
+      "properties": {
+        "grounded_entities": {
+          "items": {
+            "$ref": "#/$defs/GroundingDetection"
+          },
+          "title": "Grounded Entities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "grounded_entities"
+      ],
+      "title": "GroundingResult",
+      "type": "object"
+    },
+    "HandAnatomy": {
+      "additionalProperties": false,
+      "properties": {
+        "hands": {
+          "items": {
+            "$ref": "#/$defs/DetectedHand"
+          },
+          "title": "Hands",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hands"
+      ],
+      "title": "HandAnatomy",
+      "type": "object"
+    },
+    "IdentityAndScene": {
+      "additionalProperties": false,
+      "properties": {
+        "bg_scene_vec": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 768,
+          "minItems": 768,
+          "title": "Bg Scene Vec",
+          "type": "array"
+        },
+        "face_embeddings": {
+          "items": {
+            "$ref": "#/$defs/FaceEncoding"
+          },
+          "title": "Face Embeddings",
+          "type": "array"
+        },
+        "sscd_copy_vec": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 512,
+          "minItems": 512,
+          "title": "Sscd Copy Vec",
+          "type": "array"
+        }
+      },
+      "required": [
+        "face_embeddings",
+        "sscd_copy_vec",
+        "bg_scene_vec"
+      ],
+      "title": "IdentityAndScene",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "LumaPercentiles": {
+      "additionalProperties": false,
+      "properties": {
+        "p02": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P02",
+          "type": "number"
+        },
+        "p10": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P10",
+          "type": "number"
+        },
+        "p50": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P50",
+          "type": "number"
+        },
+        "p90": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P90",
+          "type": "number"
+        },
+        "p98": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P98",
+          "type": "number"
+        }
+      },
+      "required": [
+        "p02",
+        "p10",
+        "p50",
+        "p90",
+        "p98"
+      ],
+      "title": "LumaPercentiles",
+      "type": "object"
+    },
+    "OCRBox": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox_norm": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Bbox Norm",
+          "type": "array"
+        },
+        "conf": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Conf",
+          "type": "number"
+        },
+        "text": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "bbox_norm",
+        "conf"
+      ],
+      "title": "OCRBox",
+      "type": "object"
+    },
+    "OCRWatermarkAndExif": {
+      "additionalProperties": false,
+      "properties": {
+        "has_magazine_typography": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Has Magazine Typography"
+        },
+        "has_watermark": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Has Watermark"
+        },
+        "ocr_boxes": {
+          "items": {
+            "$ref": "#/$defs/OCRBox"
+          },
+          "title": "Ocr Boxes",
+          "type": "array"
+        },
+        "raw_exif_dict": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Raw Exif Dict",
+          "type": "object"
+        }
+      },
+      "required": [
+        "ocr_boxes",
+        "has_magazine_typography",
+        "has_watermark",
+        "raw_exif_dict"
+      ],
+      "title": "OCRWatermarkAndExif",
+      "type": "object"
+    },
+    "Op01": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-01",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/ColorimetrySplit"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op01",
+      "type": "object"
+    },
+    "Op02": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-02",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/DirectionalMotion"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op02",
+      "type": "object"
+    },
+    "Op03": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-03",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/ToneCurveAndGrain"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op03",
+      "type": "object"
+    },
+    "Op04": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-04",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/DepthAndBokeh"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op04",
+      "type": "object"
+    },
+    "Op05": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-05",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/SemanticRegions"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op05",
+      "type": "object"
+    },
+    "Op06": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-06",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/GroundingResult"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op06",
+      "type": "object"
+    },
+    "Op07": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-07",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/HandAnatomy"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op07",
+      "type": "object"
+    },
+    "Op08": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-08",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/StructureEncoding"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op08",
+      "type": "object"
+    },
+    "Op09": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-09",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/StyleEncoding"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op09",
+      "type": "object"
+    },
+    "Op10": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-10",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/IdentityAndScene"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op10",
+      "type": "object"
+    },
+    "Op11": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-11",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/BoundaryCoherence"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op11",
+      "type": "object"
+    },
+    "Op12": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_uris": {
+          "additionalProperties": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Artifact Uris",
+          "type": "object"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "operator_id": {
+          "const": "OP-12",
+          "title": "Operator Id",
+          "type": "string"
+        },
+        "operator_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/OCRWatermarkAndExif"
+        }
+      },
+      "required": [
+        "operator_id",
+        "operator_version",
+        "elapsed_ms",
+        "payload",
+        "artifact_uris"
+      ],
+      "title": "Op12",
+      "type": "object"
+    },
+    "SemanticRegions": {
+      "additionalProperties": false,
+      "properties": {
+        "masks_parquet_uri": {
+          "pattern": "\\.parquet$",
+          "title": "Masks Parquet Uri",
+          "type": "string"
+        },
+        "part_area_map": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Part Area Map",
+          "type": "object"
+        },
+        "subject_area_ratio": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Subject Area Ratio",
+          "type": "number"
+        }
+      },
+      "required": [
+        "masks_parquet_uri",
+        "subject_area_ratio",
+        "part_area_map"
+      ],
+      "title": "SemanticRegions",
+      "type": "object"
+    },
+    "StructureEncoding": {
+      "additionalProperties": false,
+      "properties": {
+        "ada_dinov2_vec": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 1024,
+          "minItems": 1024,
+          "title": "Ada Dinov2 Vec",
+          "type": "array"
+        },
+        "spatial_dino_vec": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Spatial Dino Vec",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ada_dinov2_vec",
+        "spatial_dino_vec"
+      ],
+      "title": "StructureEncoding",
+      "type": "object"
+    },
+    "StyleEncoding": {
+      "additionalProperties": false,
+      "properties": {
+        "backend_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Backend Version",
+          "type": "string"
+        },
+        "pos_free_style_vec": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 768,
+              "minItems": 768,
+              "type": "array"
+            },
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 1024,
+              "minItems": 1024,
+              "type": "array"
+            }
+          ],
+          "title": "Pos Free Style Vec"
+        }
+      },
+      "required": [
+        "pos_free_style_vec",
+        "backend_version"
+      ],
+      "title": "StyleEncoding",
+      "type": "object"
+    },
+    "ToneCurveAndGrain": {
+      "additionalProperties": false,
+      "properties": {
+        "chroma_luma_noise_ratio": {
+          "minimum": 0,
+          "title": "Chroma Luma Noise Ratio",
+          "type": "number"
+        },
+        "grain_psd_peak": {
+          "minimum": 0,
+          "title": "Grain Psd Peak",
+          "type": "number"
+        },
+        "halation_score": {
+          "minimum": 0,
+          "title": "Halation Score",
+          "type": "number"
+        },
+        "highlight_clip_ratio": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Highlight Clip Ratio",
+          "type": "number"
+        },
+        "luma_percentiles": {
+          "$ref": "#/$defs/LumaPercentiles"
+        },
+        "shadow_crush_ratio": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Shadow Crush Ratio",
+          "type": "number"
+        }
+      },
+      "required": [
+        "luma_percentiles",
+        "shadow_crush_ratio",
+        "highlight_clip_ratio",
+        "grain_psd_peak",
+        "chroma_luma_noise_ratio",
+        "halation_score"
+      ],
+      "title": "ToneCurveAndGrain",
+      "type": "object"
+    }
+  },
+  "description": "Validate the tagged union and serialize to the contract's flat JSON object.",
+  "discriminator": {
+    "mapping": {
+      "OP-01": "#/$defs/Op01",
+      "OP-02": "#/$defs/Op02",
+      "OP-03": "#/$defs/Op03",
+      "OP-04": "#/$defs/Op04",
+      "OP-05": "#/$defs/Op05",
+      "OP-06": "#/$defs/Op06",
+      "OP-07": "#/$defs/Op07",
+      "OP-08": "#/$defs/Op08",
+      "OP-09": "#/$defs/Op09",
+      "OP-10": "#/$defs/Op10",
+      "OP-11": "#/$defs/Op11",
+      "OP-12": "#/$defs/Op12"
+    },
+    "propertyName": "operator_id"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Op01"
+    },
+    {
+      "$ref": "#/$defs/Op02"
+    },
+    {
+      "$ref": "#/$defs/Op03"
+    },
+    {
+      "$ref": "#/$defs/Op04"
+    },
+    {
+      "$ref": "#/$defs/Op05"
+    },
+    {
+      "$ref": "#/$defs/Op06"
+    },
+    {
+      "$ref": "#/$defs/Op07"
+    },
+    {
+      "$ref": "#/$defs/Op08"
+    },
+    {
+      "$ref": "#/$defs/Op09"
+    },
+    {
+      "$ref": "#/$defs/Op10"
+    },
+    {
+      "$ref": "#/$defs/Op11"
+    },
+    {
+      "$ref": "#/$defs/Op12"
+    }
+  ],
+  "title": "L1OperatorOutput"
+}

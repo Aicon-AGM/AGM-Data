@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1175.8252499999999 1646.1000000000001" width="1175.8252499999999" height="1646.1000000000001" style="--bg:#FFFFFF;--fg:#1E293B;--line:#64748B;--muted:#475569;--surface:#F8FAFC;--border:#CBD5E1;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="R1" data-label="第一阶段：冷启动 (第 1 轮，还没训任何自有模型)">
+  <rect x="221.65574999999995" y="40" width="651.15175" height="589.7" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="221.65574999999995" y="40" width="651.15175" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="233.65574999999995" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">第一阶段：冷启动 (第 1 轮，还没训任何自有模型)</text>
+</g>
+<g class="subgraph" data-id="R2" data-label="第二阶段：首次蒸馏起飞 (第 2 轮，训出快枪手和审美打分器)">
+  <rect x="167.19224999999994" y="689.7" width="968.6329999999999" height="266.70000000000005" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="167.19224999999994" y="689.7" width="968.6329999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="179.19224999999994" y="703.7" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">第二阶段：首次蒸馏起飞 (第 2 轮，训出快枪手和审美打分器)</text>
+</g>
+<g class="subgraph" data-id="R3" data-label="第三阶段：满血终态流水线 (每天自动刷百万级图库)">
+  <rect x="40" y="1016.4000000000001" width="822.4335" height="589.7" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="1016.4000000000001" width="822.4335" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="52" y="1030.4" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">第三阶段：满血终态流水线 (每天自动刷百万级图库)</text>
+</g>
+<polyline class="edge" data-from="A7" data-to="B1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="635.3919999999999,613.7 635.3919999999999,673.7 394.23374999999993,673.7 394.23374999999993,733.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A7" data-to="B2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="635.3919999999999,613.7 635.3919999999999,673.7 876.5502499999999,673.7 876.5502499999999,733.7" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B4" data-to="C1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="635.3919999999999,940.4000000000001 635.3919999999999,1060.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A1" data-to="A2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="474.2617499999999,120.9 474.2617499999999,168.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A2" data-to="A3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="474.2617499999999,205.8 474.2617499999999,253.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A3" data-to="A4" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="474.2617499999999,290.70000000000005 474.2617499999999,338.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A4" data-to="A5" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="没矛盾且自洽 (~60%)" points="414.7825833333332,375.6 414.7825833333332,387.6 313.1314999999999,387.6 313.1314999999999,491.90000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A4" data-to="A6" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="有冲突 / 拿不准 (~40%)" points="533.7409166666665,375.6 533.7409166666665,387.6 635.3919999999998,387.6 635.3919999999998,491.90000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A6" data-to="A7" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="635.3919999999998,528.8000000000001 635.3919999999998,576.8000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B1" data-to="B3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="394.23374999999993,770.6 394.23374999999993,794.6 635.3919999999999,794.6 635.3919999999999,818.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B2" data-to="B3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="876.5502499999999,770.6 876.5502499999999,794.6 635.3919999999999,794.6 635.3919999999999,818.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B3" data-to="B4" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="635.3919999999999,855.5 635.3919999999999,903.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C2" data-to="C3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="289.78999999999996,1097.3000000000002 289.78999999999996,1145.3000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C3" data-to="C4" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="289.78999999999996,1182.2 289.78999999999996,1230.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C4" data-to="C5" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="289.78999999999996,1267.1000000000001 289.78999999999996,1315.1000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C5" data-to="C6" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="289.78999999999996,1352 289.78999999999996,1400" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C6" data-to="C7" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="高置信顶层样本" points="214.25583333333333,1436.9 214.25583333333333,1448.9 151.075,1448.9 151.075,1553.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C6" data-to="C8" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="极少数疑难/新Look/5%抽检" points="365.3241666666666,1436.9 365.3241666666666,1448.9 428.505,1448.9 428.505,1553.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="A4" data-to="A5" data-label="没矛盾且自洽 (~60%)">
+  <rect x="252.1314999999999" y="418.6" width="121.60000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="312.9314999999999" y="433.75" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">没矛盾且自洽 (~60%)</text>
+</g>
+<g class="edge-label" data-from="A4" data-to="A6" data-label="有冲突 / 拿不准 (~40%)">
+  <rect x="570.8919999999998" y="418.6" width="128.13400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="634.9589999999998" y="433.75" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">有冲突 / 拿不准 (~40%)</text>
+</g>
+<g class="edge-label" data-from="C6" data-to="C7" data-label="高置信顶层样本">
+  <rect x="100.57499999999999" y="1479.9" width="100.81000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="150.98" y="1495.0500000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">高置信顶层样本</text>
+</g>
+<g class="edge-label" data-from="C6" data-to="C8" data-label="极少数疑难/新Look/5%抽检">
+  <rect x="350.005" y="1479.9" width="156.64600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="428.328" y="1495.0500000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">极少数疑难/新Look/5%抽检</text>
+</g>
+<g class="node" data-id="A1" data-label="原始图片进场" data-shape="rectangle">
+  <rect x="408.8267499999999" y="84" width="130.87" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="474.2617499999999" y="102.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">原始图片进场</text>
+</g>
+<g class="node" data-id="A2" data-label="现成 L1 物理仪器先体检 (纯数学+开源CV，0训练)" data-shape="rectangle">
+  <rect x="298.0472499999999" y="168.9" width="352.429" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="474.2617499999999" y="187.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">现成 L1 物理仪器先体检 (纯数学+开源CV，0训练)</text>
+</g>
+<g class="node" data-id="A3" data-label="现成 Qwen3.5-9B 当实习生打草稿 (拆成2次短调用: 写纯内容 / 填枚举)" data-shape="rectangle">
+  <rect x="237.65574999999995" y="253.8" width="473.2119999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="474.2617499999999" y="272.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">现成 Qwen3.5-9B 当实习生打草稿 (拆成2次短调用: 写纯内容 / 填枚举)</text>
+</g>
+<g class="node" data-id="A4" data-label="Grounding画框删幻觉 + 规则引擎抓黑白/风格矛盾" data-shape="rectangle">
+  <rect x="295.8242499999999" y="338.70000000000005" width="356.87499999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="474.2617499999999" y="357.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Grounding画框删幻觉 + 规则引擎抓黑白/风格矛盾</text>
+</g>
+<g class="node" data-id="A5" data-label="进入基础可用库" data-shape="rectangle">
+  <rect x="240.28649999999988" y="491.90000000000003" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="313.13149999999985" y="510.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">进入基础可用库</text>
+</g>
+<g class="node" data-id="A6" data-label="派给人类摄影专家在审片台纠偏 (核心种子可补调一次旗舰API)" data-shape="rectangle">
+  <rect x="413.9764999999999" y="491.90000000000003" width="442.831" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="635.3919999999998" y="510.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">派给人类摄影专家在审片台纠偏 (核心种子可补调一次旗舰API)</text>
+</g>
+<g class="node" data-id="A7" data-label="攒出第一桶金标: 1万-5万条高质量标注 (带正确JSON和推理链)" data-shape="rectangle">
+  <rect x="419.1634999999999" y="576.8000000000001" width="432.45700000000005" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="635.3919999999999" y="595.2500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">攒出第一桶金标: 1万-5万条高质量标注 (带正确JSON和推理链)</text>
+</g>
+<g class="node" data-id="B1" data-label="微调 Qwen3.5-9B -&gt; 得到自有 AGM-Tagger-8B/9B (高速录单员)" data-shape="rectangle">
+  <rect x="183.19224999999994" y="733.7" width="422.08299999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="394.23374999999993" y="752.1500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">微调 Qwen3.5-9B -&gt; 得到自有 AGM-Tagger-8B/9B (高速录单员)</text>
+</g>
+<g class="node" data-id="B2" data-label="用52项属性金标训 MLP 回归头 -&gt; 得到 AGM-AesHead (摄影审美打分器)" data-shape="rectangle">
+  <rect x="633.2752499999999" y="733.7" width="486.55" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="876.5502499999999" y="752.1500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">用52项属性金标训 MLP 回归头 -&gt; 得到 AGM-AesHead (摄影审美打分器)</text>
+</g>
+<g class="node" data-id="B3" data-label="自动通过率从 ~60% 飙到 85%+，人工只需审 10%-15% 疑难图" data-shape="rectangle">
+  <rect x="430.649" y="818.6" width="409.48599999999993" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="635.3919999999999" y="837.0500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">自动通过率从 ~60% 飙到 85%+，人工只需审 10%-15% 疑难图</text>
+</g>
+<g class="node" data-id="B4" data-label="低成本滚出 20万-50万条专家三审金标 + 疑难胜负对" data-shape="rectangle">
+  <rect x="449.91499999999996" y="903.5" width="370.9539999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="635.3919999999999" y="921.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">低成本滚出 20万-50万条专家三审金标 + 疑难胜负对</text>
+</g>
+<g class="node" data-id="C1" data-label="用 SFT+RL 训出 AGM-Judger-27B (带长思考链的摄影总裁判)" data-shape="rectangle">
+  <rect x="424.3505" y="1060.4" width="422.08299999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="635.392" y="1078.8500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">用 SFT+RL 训出 AGM-Judger-27B (带长思考链的摄影总裁判)</text>
+</g>
+<g class="node" data-id="C2" data-label="海量新图 / 合成候选图进来" data-shape="rectangle">
+  <rect x="183.2295" y="1060.4" width="213.12099999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="289.78999999999996" y="1078.8500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">海量新图 / 合成候选图进来</text>
+</g>
+<g class="node" data-id="C3" data-label="L1 物理体检" data-shape="rectangle">
+  <rect x="232.13549999999998" y="1145.3000000000002" width="115.30900000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="289.78999999999996" y="1163.7500000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">L1 物理体检</text>
+</g>
+<g class="node" data-id="C4" data-label="AGM-Tagger-8B/9B 线速打标 + 踢掉80%明显废片" data-shape="rectangle">
+  <rect x="117.28049999999998" y="1230.2" width="345.019" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="289.78999999999996" y="1248.65" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGM-Tagger-8B/9B 线速打标 + 踢掉80%明显废片</text>
+</g>
+<g class="node" data-id="C5" data-label="AGM-AesHead 毫秒级打摄影品味分 (保慢门颗粒，杀廉价AI塑料感)" data-shape="rectangle">
+  <rect x="57.629999999999995" y="1315.1000000000001" width="464.32" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="289.78999999999996" y="1333.5500000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGM-AesHead 毫秒级打摄影品味分 (保慢门颗粒，杀廉价AI塑料感)</text>
+</g>
+<g class="node" data-id="C6" data-label="AGM-Judger-27B 只对顶层 Top 20% 深度思考终裁 + 挖 DPO 偏好对" data-shape="rectangle">
+  <rect x="63.187500000000014" y="1400" width="453.2049999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="289.78999999999996" y="1418.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">AGM-Judger-27B 只对顶层 Top 20% 深度思考终裁 + 挖 DPO 偏好对</text>
+</g>
+<g class="node" data-id="C7" data-label="直接进核心精炼训练集" data-shape="rectangle">
+  <rect x="56" y="1553.2" width="190.14999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="151.075" y="1571.65" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">直接进核心精炼训练集</text>
+</g>
+<g class="node" data-id="C8" data-label="人类专家审片台终审，持续回流升级模型" data-shape="rectangle">
+  <rect x="274.15" y="1553.2" width="308.71" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="428.505" y="1571.65" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">人类专家审片台终审，持续回流升级模型</text>
+</g>
+</svg>

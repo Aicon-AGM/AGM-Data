@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!pyproject.toml
+!constraints.txt
+!src
+!src/**
+!configs
+!configs/**
+!tools
+!tools/gold-notebook.html
+**/__pycache__
+**/*.pyc

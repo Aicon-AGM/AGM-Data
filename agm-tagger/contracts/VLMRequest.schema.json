@@ -1,0 +1,72 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "enable_thinking": {
+      "default": false,
+      "title": "Enable Thinking",
+      "type": "boolean"
+    },
+    "image_uris": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Image Uris",
+      "type": "array"
+    },
+    "max_thinking_tokens": {
+      "default": 512,
+      "minimum": 0,
+      "title": "Max Thinking Tokens",
+      "type": "integer"
+    },
+    "model_profile": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Model Profile",
+      "type": "string"
+    },
+    "response_json_schema": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "minProperties": 1,
+      "title": "Response Json Schema",
+      "type": "object"
+    },
+    "system_prompt": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "System Prompt",
+      "type": "string"
+    },
+    "temperature": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Temperature",
+      "type": "number"
+    },
+    "user_payload": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "User Payload",
+      "type": "object"
+    }
+  },
+  "required": [
+    "model_profile",
+    "image_uris",
+    "system_prompt",
+    "user_payload",
+    "response_json_schema"
+  ],
+  "title": "VLMRequest",
+  "type": "object"
+}

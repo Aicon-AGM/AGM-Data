@@ -1,0 +1,107 @@
+{
+  "schema_version": "agm.asset.v2.0",
+  "asset_id": "sha256:9f86d081884c7d659a2feaa0c55ad015...",
+  "lineage": {
+    "source_type": "real_editorial_shoot",
+    "shoot_id": "shoot_novembre_ss26_004",
+    "photographer_id": "anon_ph_0812",
+    "model_identity_cluster_id": "id_cluster_00942",
+    "parent_asset_ids": [],
+    "synthesis_track": "none_real_target",
+    "pipeline_git_sha": "a1b2c3d4",
+    "created_at_utc": "2026-12-01T10:30:00Z"
+  },
+  "data_hygiene": {
+    "has_magazine_typography": false,
+    "has_watermark": false,
+    "split_lock": "train"
+  },
+  "media_meta": {
+    "uri_original": "s3://agm-assets-global/raw/9f/86/9f86d081.png",
+    "uri_masks_parquet": "s3://agm-assets-global/masks/9f/86/9f86d081.parquet",
+    "uri_depth_exr": "s3://agm-assets-global/depth/9f/86/9f86d081.exr",
+    "width": 2048,
+    "height": 2730,
+    "aspect_bucket": "3:4",
+    "megapixels": 5.59,
+    "color_space": "sRGB_IEC61966",
+    "exif_raw": { "camera": "Hasselblad X2D", "focal_mm": 55.0, "aperture_f": 2.8, "shutter_s": 0.0667, "iso": 800 }
+  },
+  "layer1_optical_physics": {
+    "focal_equiv_mm": 55.0,
+    "focal_bucket": "standard(35-55)",
+    "dof_bucket": "shallow_bokeh",
+    "fg_bg_depth_sep": 0.78,
+    "est_bokeh_radius_px": 14.2,
+    "motion_anisotropy_score": 0.68,
+    "dominant_blur_angle_deg": 12.5,
+    "motion_class": "directional_shutter_drag",
+    "key_light_azimuth_deg": 145.0,
+    "key_light_elevation_deg": 22.0,
+    "light_quality": "rim_backlight_halo",
+    "key_to_fill_ratio_ev": 3.4,
+    "cct_kelvin_est": 3400,
+    "color_grading_class": "split_warm_hl_cool_sh",
+    "is_monochrome_hard": false,
+    "highlight_lab_ab": [14.2, 26.8],
+    "midtone_lab_ab": [6.1, 12.4],
+    "shadow_lab_ab": [-4.8, -9.2],
+    "chroma_std": 21.6,
+    "tone_curve_class": "filmic_s_curve",
+    "luma_percentiles": { "p02": 0.03, "p50": 0.41, "p98": 0.94 },
+    "grain_class": "fine_35mm_luma_grain",
+    "chroma_luma_noise_ratio": 0.14,
+    "halation_score": 0.42,
+    "tone_mapping_strategy": "fixed_physical_together",
+    "controlled_degradation_exemptions": ["directional_shutter_drag", "shallow_bokeh"]
+  },
+  "layer2_directorial": {
+    "subject_area_ratio": 0.46,
+    "shot_scale": "three_quarter_fashion",
+    "framing_grammar": ["rule_of_thirds_asymmetric", "negative_space_dominant"],
+    "camera_elevation": "waist_level_fashion",
+    "pose_energy": "mid_stride_kinetic",
+    "gaze_direction": "averted_off_frame",
+    "set_complexity": "architectural_minimal",
+    "material_light_interactions": [
+      { "tag": "backlit_sheer_translucency", "region_bbox_norm": [0.31, 0.28, 0.64, 0.72] }
+    ],
+    "look_spec_card_id": "look_warm_gold_shutter_v3"
+  },
+  "layer3_content_grounded": {
+    "caption_destylized_pure": "A woman walking from left to right across a minimalist concrete corridor, wearing a semi-sheer long-sleeved draped gown and dark trousers, head turned slightly toward the right frame edge.",
+    "caption_optical_structured": "Shot on 55mm with shallow depth of field and directional horizontal shutter drag; strong warm-amber rim backlighting from rear-right creating sheer fabric translucency and subtle halation, with cool slate shadows and fine 35mm luminance grain.",
+    "grounded_entities": [
+      { "phrase": "woman", "bbox_norm": [0.24, 0.08, 0.71, 0.96], "conf": 0.94, "verified_by": "op06_grounder" },
+      { "phrase": "semi-sheer long-sleeved draped gown", "bbox_norm": [0.28, 0.24, 0.68, 0.78], "conf": 0.86, "verified_by": "op06_grounder" },
+      { "phrase": "concrete corridor", "bbox_norm": [0.0, 0.0, 1.0, 1.0], "conf": 0.79, "verified_by": "op06_grounder" }
+    ],
+    "hallucination_rejected_tokens": [],
+    "cross_layer_conflict_flags": []
+  },
+  "layer4_integrity_and_scores": {
+    "hand_assessment": [
+      { "hand_idx": 0, "bbox_norm": [0.58, 0.52, 0.65, 0.61], "state": "U", "reason": "consistent_directional_shutter_drag", "local_blur_ratio": 1.04 }
+    ],
+    "anti_cheat_flags": {
+      "cheat_hand_hiding": false,
+      "cheat_bg_only_tinting": false,
+      "cheat_cutout_pasting": false,
+      "cheat_reference_plagiarism": false
+    },
+    "aesthetic_52attr_score": 8.92,
+    "judger_27b_pq_score": 9.4,
+    "importance_weight_lambda": 1.0,
+    "review_provenance": {
+      "tier": "expert_triple_verified",
+      "fleiss_kappa": 0.89,
+      "adjudicator_id": "art_dir_03",
+      "reviewed_at_utc": "2026-12-01T14:15:00Z"
+    }
+  },
+  "vector_refs": {
+    "ada_dinov2_id": "qdrant://agm_struct/9f86d081",
+    "pos_free_style_id": "qdrant://agm_style/9f86d081",
+    "face_identity_ids": ["qdrant://agm_face/9f86d081_f0"]
+  }
+}

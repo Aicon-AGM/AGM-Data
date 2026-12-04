@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGM · 黄金题准备簿</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#222b39;background:#f4f6f9;font:15px/1.5 Inter,"Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#192738;color:white;padding:17px clamp(15px,3vw,46px);display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header h1{font-size:23px;line-height:1.2;letter-spacing:.03em;margin:0}
+header p{margin:4px 0 0;font-size:13px;color:#c4d3df}.headtools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+button,.filebutton{border:1px solid #b8c2cc;background:white;color:#213344;border-radius:6px;padding:7px 12px;cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.filebutton:hover{border-color:#426177;background:#eef4f8}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.filebutton:focus-within{outline:3px solid #3585b5;outline-offset:2px}
+button.primary,.filebutton.primary{background:#12638b;border-color:#12638b;color:white}button.primary:hover{background:#095077}button:disabled{opacity:.48;cursor:not-allowed}
+.filebutton{position:relative}.filebutton input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.reviewer{padding:12px clamp(15px,3vw,46px);display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid #d2dae3}
+.reviewer input{width:min(185px,100%)}.status{font-size:13px;color:#385264;flex:1;min-width:170px}.status.error{color:#a52d19}
+main{display:grid;grid-template-columns:minmax(160px,.56fr) minmax(360px,1.75fr) minmax(310px,1fr);gap:14px;padding:16px clamp(12px,2vw,32px);align-items:start}
+section,aside,article{min-width:0}.panel{background:white;border:1px solid #d3dae3;border-radius:9px;padding:14px}
+h2{font-size:17px;margin:0 0 11px}h3{font-size:15px;margin:0 0 6px}p.hint,.hint{font-size:13px;color:#536577}
+.hint{margin:6px 0 10px}.queue{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.queue button{display:block;text-align:left;width:100%;white-space:normal;overflow-wrap:anywhere}
+.queue small{display:block;font-size:12px;color:#546478}.queue button[aria-current=true]{border-color:#35799d;background:#e7f2f8}
+.canvaswrap{background:#26313c;position:relative;height:clamp(250px,65vh,720px);overflow:auto;border-radius:5px;overscroll-behavior:contain}
+#stage{position:relative;margin:auto;line-height:0}
+#image{display:block;width:100%;height:100%}
+.zoomtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+#dimensions-summary{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+#dimensions-summary button{font-size:12px;padding:3px 7px}
+#overlay{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+#empty{color:#d3dce5;padding:30px 12px}code{font-size:11px;overflow-wrap:anywhere;color:#546273}
+.group{border:0;padding:0;margin:0 0 13px}.group legend,.group>label:first-child{font-weight:650;margin-bottom:4px;display:block}
+.options{display:flex;gap:5px 10px;flex-wrap:wrap}.options label{font-size:13px}.options input{vertical-align:middle}
+input[type=text],select,textarea{border:1px solid #aebcc9;background:white;border-radius:5px;padding:7px 8px;font:inherit;color:inherit}
+.group>input,.group>select,.group>textarea{width:100%}textarea{min-height:48px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.refrow{display:flex;gap:8px;align-items:center;margin:6px 0}
+.refrow label{flex:1}.refrow input{display:block;width:100%}.refrow button{font-size:12px}
+.separator{margin:13px 0;border:0;border-top:1px solid #e3e6ea}.count{font-weight:400;color:#647786}
+details{font-size:13px;color:#45576a;margin:7px 0}summary{cursor:pointer}#meta{margin:9px 0 0}
+@media(max-width:1000px){main{grid-template-columns:minmax(290px,1.25fr) minmax(280px,1fr)}main aside{grid-column:1/-1}.queue{display:flex;flex-wrap:wrap}.queue li{min-width:110px;max-width:250px}.canvaswrap{min-height:155px}}
+@media(max-width:680px){main{grid-template-columns:1fr}.headtools{margin-left:0}.reviewer{align-items:start}.status{flex-basis:100%}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div><h1>AGM 黄金题准备簿</h1><p>独立审片 · 本机保存个人草稿</p></div>
+<div class="headtools"><label class="filebutton">导入草稿 JSON<input id="load-json" type="file" accept=".json,application/json" aria-label="导入草稿 JSON"></label><button id="download">导出全部草稿</button></div></header>
+<div class="reviewer"><label for="reviewer">审片人代号</label><input id="reviewer" type="text" autocomplete="off" placeholder="例如 R01" maxlength="80"><button id="switch">使用此代号</button><span id="notice" class="status" role="status" aria-live="polite">先设置代号，再选择本地图片。</span></div>
+<main>
+<aside class="panel"><h2>图片队列 <span id="count" class="count">0</span></h2>
+<label class="filebutton primary">选择本地图片<input id="photos" type="file" accept="image/*" multiple aria-label="选择本地图片"></label>
+<p class="hint">支持多选。同一份图像字节对应同一项。</p><ul id="queue" class="queue"></ul></aside>
+<section class="panel"><h2 id="current">原图与证据</h2><div class="zoomtools"><button type="button" id="zoom-fit">适配窗口</button><button type="button" id="zoom-out" aria-label="缩小原图">−</button><output id="zoom-label">适配</output><button type="button" id="zoom-in" aria-label="放大原图">＋</button><span class="hint">滚轮缩放，滚动条移动视野</span></div><div id="viewport" class="canvaswrap"><p id="empty">选择一张本地图片开始审片</p>
+<div id="stage" hidden><img id="image" alt="当前审片原图"><svg id="overlay" viewBox="0 0 1 1" preserveAspectRatio="none" aria-label="在原图上拖动绘制证据矩形"></svg></div></div>
+<p id="meta" class="hint"></p><code id="hash"></code><hr class="separator"><h3>画面证据</h3>
+<p class="hint">在图上按住拖动圈框，再写明框内看得见什么。框坐标相对当前展示的整张原图。</p><div id="regions"></div></section>
+<article class="panel"><h2>个人判读</h2><form id="review" autocomplete="off"><fieldset id="fields" style="border:0;padding:0;margin:0" disabled>
+<fieldset class="group"><legend>真实图像类别（可多选）</legend><div class="options" id="classes"></div></fieldset>
+<div class="group"><label for="visible">可见实体</label><textarea id="visible" placeholder="例如：面部、红色面具、衣领，每行一个"></textarea></div>
+<div class="group"><label for="absent">应拒绝的候选实体（选填）</label><textarea id="absent" placeholder="例如：高跟鞋"></textarea></div>
+<div class="group"><label for="motion">局部与全图退化判断</label><select id="motion"></select></div>
+<div class="group"><label for="dimension">评判维度</label><select id="dimension"></select><div id="dimensions-summary" aria-label="各维度已存评分"></div></div>
+<div class="group"><label for="score">该维度评分</label><select id="score"></select></div>
+<div class="group"><label for="route">预期处置</label><select id="route"></select></div>
+<fieldset class="group"><legend>预期触发的硬规则</legend><div class="options" id="rules"></div></fieldset>
+<div class="group"><label for="context">被检候选文本或冲突情境（选填）</label><textarea id="context" placeholder="例如：给黑白图写了“红夹克”时应触发 C-01"></textarea></div>
+<div class="actions"><button id="save" type="button">保存草稿</button><button id="ready" class="primary" type="button">标为待复核</button></div>
+</fieldset></form><details><summary>保存与交接</summary><p>保存会写入当前浏览器。导出包含已保存的个人判读、文件名与原图哈希值。换浏览器请先导入 JSON，再选择相同原图。待复核记录仍需独立复审与仲裁，不能直接入训练集。</p></details></article>
+</main>
+<script>
+"use strict";
+const byId = name => document.getElementById(name);
+const SCHEMA = "agm.gold-draft.v2", KEY = "agm.gold-notebook.v1";
+const CLASSES = {no_visible_shoes:"半身／未见鞋",monochrome:"黑白",cyan_backlight:"亮青绿逆光",gold_motion:"暖金方向慢门",editorial_type:"杂志排版",watermark:"水印",other:"其他"};
+const MOTIONS = {none_visible:"无可见拖影",selective_hand_blur:"只有手部显著模糊",global_directional_motion:"整图一致的方向拖影",other_optical:"其他光学退化",uncertain:"证据不足"};
+const DIMS = {hand_anatomy:"手部解剖",degradation_coherence:"光学退化一致性",content_grounding:"内容及实体可见性",style_fidelity:"摄影风格遵循"};
+const SCORES = {"0":"0 · 不符合","1":"1 · 部分符合","2":"2 · 符合",U:"U · 无法判断",NA:"NA · 不适用"};
+const ROUTES = {HUMAN_REVIEW:"需人工拦截／复核",NO_CONFLICT_EXPECTED:"预期通过此项检查",UNDETERMINED:"证据不足，留待判定"};
+const RULES = {"C-01":"黑白图出现彩色词","C-02":"纯内容含风格词","C-03":"亮图误写暗调","C-04":"方向慢门误写冻结","C-05":"手部结构／选择性糊手","C-06":"抠贴／只染背景","C-07":"疑似参考照搬","C-08":"幻觉过多／描述过短"};
+const state = {assets:new Map(), entries:new Map(), selected:null, reviewer:"", dimension:"", baseline:null, boxes:[], dirty:false, drag:null, zoom:null};
+const keyOf = (id, reviewer, dimension) => JSON.stringify([id, reviewer, dimension]);
+const reviews = (id, reviewer) => [...state.entries.values()].filter(e=>e.asset_id===id && e.reviewer_id===reviewer);
+const escStatus = (s, error=false) => {byId("notice").textContent=s;byId("notice").className=error?"status error":"status"};
+function options(id, dict) {
+  const target=byId(id);target.add(new Option("请选择",""));
+  for (const [k,v] of Object.entries(dict)) target.add(new Option(v,k));
+}
+function checks(id, dict) {
+  const target=byId(id);
+  for(const [k,v] of Object.entries(dict)){
+    const label=document.createElement("label"), input=document.createElement("input");
+    input.type="checkbox";input.value=k;label.append(input, document.createTextNode(id==="rules"?k+" "+v:v));target.append(label);
+  }
+}
+checks("classes",CLASSES);checks("rules",RULES);options("motion",MOTIONS);options("dimension",DIMS);options("score",SCORES);options("route",ROUTES);
+const checked=id=>[...byId(id).querySelectorAll("input:checked")].map(el=>el.value);
+const lines=id=>[...new Set(byId(id).value.split(/[\r\n]+/).map(s=>s.trim()).filter(Boolean))];
+function assert(ok,message){if(!ok)throw new Error(message)}
+const plain = x => x!==null && typeof x==="object" && !Array.isArray(x);
+function exact(obj,keys){assert(plain(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)),"草稿字段不匹配")}
+function txt(x,max=4000){return typeof x==="string"&&x.length<=max}
+function selected(v,d){return v===""||Object.hasOwn(d,v)}
+function valid(entry) {
+  exact(entry,["asset_id","filename","width","height","reviewer_id","entry_status","probe_classes","visible_entities","excluded_entities","motion_context","dimension","score","expected_route","expected_rules","candidate_context","evidence_regions","updated_at_utc"]);
+  assert(/^sha256:[a-f0-9]{64}$/.test(entry.asset_id),"原图 SHA-256 不合法");
+  assert(txt(entry.filename,512)&&entry.filename.trim()&&!/[\\/]/.test(entry.filename),"文件名不合法");
+  assert([entry.width,entry.height].every(n=>Number.isSafeInteger(n)&&n>0),"图像尺寸不合法");
+  assert(txt(entry.reviewer_id,80)&&entry.reviewer_id.trim()===entry.reviewer_id&&entry.reviewer_id.length>0,"审片人代号不合法");
+  assert(["IN_PROGRESS","READY_FOR_ADJUDICATION"].includes(entry.entry_status),"记录状态不合法");
+  for(const [arr,d] of [[entry.probe_classes,CLASSES],[entry.expected_rules,RULES]]){
+    assert(Array.isArray(arr)&&new Set(arr).size===arr.length&&arr.every(x=>typeof x==="string"&&Object.hasOwn(d,x)),"类别或规则代码不合法");
+  }
+  for (const a of [entry.visible_entities,entry.excluded_entities]) assert(Array.isArray(a)&&a.every(s=>txt(s)&&s.trim()),"实体清单不合法");
+  assert(selected(entry.motion_context,MOTIONS)&&selected(entry.dimension,DIMS)&&selected(entry.score,SCORES)&&selected(entry.expected_route,ROUTES),"判断代码不合法");
+  assert(txt(entry.candidate_context,16000),"冲突情境过长");
+  assert(Array.isArray(entry.evidence_regions)&&entry.evidence_regions.length<=200,"证据区不合法");
+  for(const b of entry.evidence_regions) {
+    exact(b,["bbox_norm","description"]);const c=b.bbox_norm;
+    assert(Array.isArray(c)&&c.length===4&&c.every(n=>Number.isFinite(n)&&n>=0&&n<=1)&&Math.fround(c[0])<Math.fround(c[2])&&Math.fround(c[1])<Math.fround(c[3]),"证据框不是有效的归一化 xyxy 坐标");
+    assert(txt(b.description),"证据描述不合法");
+  }
+  assert(typeof entry.updated_at_utc==="string"&&/^\d{4}-\d\d-\d\dT.*Z$/.test(entry.updated_at_utc)&&Number.isFinite(Date.parse(entry.updated_at_utc)),"日期不合法");
+  if(entry.entry_status==="READY_FOR_ADJUDICATION"){
+    assert(entry.probe_classes.length>0,"请勾选真实图像类别");
+    assert(entry.visible_entities.length>0,"请写明可见实体，无可辨认实体时请说明原因");
+    assert(entry.motion_context&&entry.dimension&&entry.score&&entry.expected_route,"请填写退化判断、评分维度、五态评分和预期处置");
+    assert(entry.evidence_regions.length>0&&entry.evidence_regions.every(b=>b.description.trim()),"待复核记录需要至少一个证据框，且每个框都要描述证据");
+    assert(!entry.expected_rules.length||entry.expected_route==="HUMAN_REVIEW","预期触发硬规则时应选择人工拦截");
+    assert(!entry.expected_rules.length||entry.candidate_context.trim(),"请写明这些规则针对的候选文本或冲突情境");
+  }
+  return entry;
+}
+function documentOf(entries){return {schema_version:SCHEMA,status:"PERSONAL_DRAFTS_ONLY",entries:[...entries.values()]}}
+function stable(x){
+  if(Array.isArray(x))return "["+x.map(stable).join(",")+"]";
+  if(plain(x))return "{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+stable(x[k])).join(",")+"}";
+  return JSON.stringify(x);
+}
+function merge(doc, base){
+  exact(doc,["schema_version","status","entries"]);
+  assert([SCHEMA,"agm.gold-draft.v1"].includes(doc.schema_version)&&doc.status==="PERSONAL_DRAFTS_ONLY"&&Array.isArray(doc.entries),"仅接受本准备簿导出的个人草稿");
+  const merged=new Map(base), geometry=new Map([...base.values()].map(e=>[e.asset_id,[e.width,e.height].join("x")]));
+  let added=0, duplicates=0, conflicts=0;
+  for(const entry of doc.entries){
+    valid(entry);const size=[entry.width,entry.height].join("x");
+    assert(!geometry.has(entry.asset_id)||geometry.get(entry.asset_id)===size,"同一哈希的图片尺寸不一致");geometry.set(entry.asset_id,size);
+    const k=keyOf(entry.asset_id,entry.reviewer_id,entry.dimension);
+    if(!merged.has(k)){merged.set(k,entry);added++}
+    else if(stable(merged.get(k))===stable(entry)) duplicates++;
+    else conflicts++;
+  }
+  return {merged,added,duplicates,conflicts};
+}
+function storedEntries(){
+  const saved=localStorage.getItem(KEY);
+  return saved?merge(JSON.parse(saved),new Map()).merged:new Map();
+}
+async function transaction(update){
+  assert(navigator.locks?.request,"请用支持本地跨标签页保存的 Chrome 或 Edge 打开");
+  return navigator.locks.request(KEY,()=>{
+    const result=update(storedEntries());
+    localStorage.setItem(KEY,JSON.stringify(documentOf(result)));
+    return result;
+  });
+}
+function addMetadata(){
+  for(const e of state.entries.values())if(!state.assets.has(e.asset_id))state.assets.set(e.asset_id,{id:e.asset_id,name:e.filename,width:e.width,height:e.height,url:null});
+}
+function allowSwitch(){return !state.dirty||window.confirm("当前修改尚未保存。放弃这次修改并继续？")}
+function setDirty(){if(!state.dirty){state.dirty=true;escStatus("当前判读有未保存的修改。")}}
+function refreshQueue(){
+  const list=byId("queue");list.replaceChildren();byId("count").textContent=state.assets.size;
+  for(const a of state.assets.values()){
+    const li=document.createElement("li"),b=document.createElement("button"),small=document.createElement("small");
+    const items=reviews(a.id,state.reviewer);
+    small.textContent=(items.length?items.length+" 项已存，"+items.filter(e=>e.entry_status==="READY_FOR_ADJUDICATION").length+" 项待复核":"未判读")+(a.url?"":" · 需选择原图");
+    b.setAttribute("aria-current",String(state.selected===a.id));b.append(document.createTextNode(a.name),small);
+    b.onclick=()=>{if(state.selected!==a.id&&allowSwitch())openAsset(a.id)};li.append(b);list.append(li);
+  }
+}
+function openAsset(id, dimension=null, shared=null){
+  if(id!==state.selected) state.zoom=null;
+  state.selected=id;state.drag=null;state.dirty=false;const a=state.assets.get(id);
+  const e=dimension===null?reviews(id,state.reviewer)[0]:state.entries.get(keyOf(id,state.reviewer,dimension));
+  state.dimension=dimension??e?.dimension??"";
+  state.baseline=e||null;
+  state.boxes=e?structuredClone(e.evidence_regions):[];
+  byId("fields").disabled=!a||!state.reviewer||!a.url;byId("current").textContent=a?.name||"原图与证据";
+  byId("stage").hidden=!a?.url;byId("empty").hidden=Boolean(a?.url);
+  byId("empty").textContent=a?"重新选择相同的原图以显示画面并继续编辑":"选择一张本地图片开始审片";
+  if(a?.url)byId("image").src=a.url;else byId("image").removeAttribute("src");
+  byId("hash").textContent=a?.id||"";byId("meta").textContent=a?(a.width+" × "+a.height+" px"):"";
+  const common=e||shared;
+  const groups={classes:common?.probe_classes||[],rules:e?.expected_rules||[]};
+  for(const [grp,values] of Object.entries(groups))for(const item of byId(grp).querySelectorAll("input"))item.checked=values.includes(item.value);
+  byId("visible").value=(common?.visible_entities||[]).join("\n");byId("absent").value=(common?.excluded_entities||[]).join("\n");
+  for(const [field,value] of Object.entries({motion:common?.motion_context,dimension:state.dimension,score:e?.score,route:e?.expected_route,context:e?.candidate_context}))byId(field).value=value||"";
+  refreshQueue();dimensionSummary();sizeImage();draw();regionList();
+}
+function dimensionSummary(){
+  const container=byId("dimensions-summary");container.replaceChildren();
+  for(const e of reviews(state.selected,state.reviewer)){
+    const b=document.createElement("button");b.type="button";
+    b.textContent=(DIMS[e.dimension]||"未选维度")+" · "+(e.score||"待评分");
+    b.onclick=()=>changeDimension(e.dimension);container.append(b);
+  }
+}
+async function changeDimension(next){
+  const previous=state.dimension;
+  if(previous===next)return;
+  byId("dimension").value=previous;
+  const existing=state.entries.get(keyOf(state.selected,state.reviewer,next));
+  // A first dimension names the unassigned form the reviewer has started.
+  if(!previous&&!existing){
+    state.dimension=next;byId("dimension").value=next;setDirty();return;
+  }
+  if(state.dirty && !await save("IN_PROGRESS"))return;
+  openAsset(state.selected,next,state.baseline);
+}
+byId("dimension").onchange=e=>changeDimension(e.target.value);
+function sizeImage(){
+  const a=state.assets.get(state.selected),view=byId("viewport");
+  if(!a?.url)return;
+  const fit=Math.min(view.clientWidth/a.width,view.clientHeight/a.height,1);
+  const scale=state.zoom??fit;
+  Object.assign(byId("stage").style,{width:(a.width*scale)+"px",height:(a.height*scale)+"px"});
+  byId("zoom-label").textContent=(state.zoom===null?"适配 · ":"")+Math.round(scale*100)+"%";
+}
+function zoomBy(factor,event){
+  if(state.drag)return;
+  const a=state.assets.get(state.selected),view=byId("viewport");
+  if(!a?.url)return;
+  const before=byId("overlay").getBoundingClientRect(),v=view.getBoundingClientRect();
+  const x=event?.clientX??(v.left+view.clientWidth/2),y=event?.clientY??(v.top+view.clientHeight/2);
+  const u=Math.max(0,Math.min(1,(x-before.left)/before.width)),t=Math.max(0,Math.min(1,(y-before.top)/before.height));
+  state.zoom=Math.min(4,Math.max(Math.min(.1,view.clientWidth/a.width,view.clientHeight/a.height),before.width/a.width*factor));
+  sizeImage();
+  const after=byId("overlay").getBoundingClientRect();
+  view.scrollLeft+=after.left+u*after.width-x;
+  view.scrollTop+=after.top+t*after.height-y;
+}
+byId("viewport").addEventListener("wheel",event=>{if(state.assets.get(state.selected)?.url&&!event.shiftKey){event.preventDefault();zoomBy(event.deltaY<0?1.25:.8,event)}},{passive:false});
+byId("zoom-in").onclick=()=>zoomBy(1.25);byId("zoom-out").onclick=()=>zoomBy(.8);
+byId("zoom-fit").onclick=()=>{state.zoom=null;sizeImage();byId("viewport").scrollTo(0,0)};
+new ResizeObserver(()=>{if(state.zoom===null)sizeImage()}).observe(byId("viewport"));
+function box(x1,y1,x2,y2){return [Math.min(x1,x2),Math.min(y1,y2),Math.max(x1,x2),Math.max(y1,y2)].map(Math.fround)}
+function point(event){
+  const rect=byId("overlay").getBoundingClientRect(),unit=x=>Math.min(1,Math.max(0,x));
+  return [unit((event.clientX-rect.left)/rect.width),unit((event.clientY-rect.top)/rect.height)];
+}
+function draw(){
+  const svg=byId("overlay");svg.replaceChildren();
+  const boxes=state.boxes.map(b=>b.bbox_norm);if(state.drag)boxes.push(box(...state.drag.start,...state.drag.end));
+  boxes.forEach(([l,t,r,b],idx)=>{
+    const rect=document.createElementNS("http://www.w3.org/2000/svg","rect");
+    for(const [k,v] of Object.entries({x:l,y:t,width:r-l,height:b-t,stroke:"#ffc857",fill:"#ffb72b","fill-opacity":0.13,"stroke-width":2,"vector-effect":"non-scaling-stroke"}))rect.setAttribute(k,v);
+    const title=document.createElementNS("http://www.w3.org/2000/svg","title");title.textContent="证据 "+(idx+1);rect.append(title);svg.append(rect);
+  });
+}
+function regionList(){
+  const container=byId("regions");container.replaceChildren();
+  state.boxes.forEach((b,i)=>{
+    const row=document.createElement("div"),label=document.createElement("label"),input=document.createElement("input"),del=document.createElement("button");
+    const locked=byId("fields").disabled;
+    row.className="refrow";label.textContent="证据 "+(i+1);input.type="text";input.value=b.description;input.maxLength=4000;input.placeholder="例如：右手轮廓与袖口沿相同方向拖尾";
+    input.disabled=locked;input.oninput=()=>{b.description=input.value;setDirty()};del.textContent="移除";del.disabled=locked;
+    del.onclick=()=>{state.boxes.splice(i,1);setDirty();draw();regionList()};label.append(input);row.append(label,del);container.append(row);
+  });
+}
+byId("overlay").onpointerdown=e=>{
+  if(byId("fields").disabled||e.button!==0||state.drag)return;
+  e.preventDefault();const p=point(e);state.drag={id:e.pointerId,start:p,end:p};e.currentTarget.setPointerCapture(e.pointerId);
+};
+byId("overlay").onpointermove=e=>{if(state.drag?.id===e.pointerId){state.drag.end=point(e);draw()}};
+byId("overlay").onpointerup=e=>{
+  if(state.drag?.id!==e.pointerId)return;const c=box(...state.drag.start,...point(e));state.drag=null;
+  if(c[0]<c[2]&&c[1]<c[3]){state.boxes.push({bbox_norm:c,description:""});setDirty();regionList()}
+  draw();
+};
+byId("overlay").onpointercancel=()=>{state.drag=null;draw()};
+byId("fields").addEventListener("input",event=>{if(event.target.id!=="dimension")setDirty()});
+byId("switch").onclick=()=>{
+  const id=byId("reviewer").value.trim();
+  if(!id)return escStatus("请先填写审片人代号。",true);
+  if(id!==state.reviewer&&!allowSwitch())return;
+  if(id!==state.reviewer){state.reviewer=id;openAsset(state.selected)}
+  byId("reviewer").value=id;escStatus("当前审片人 "+id+"。");
+};
+byId("photos").onchange=async e=>{
+  const files=[...e.target.files];e.target.value="";if(!files.length)return;
+  if(!allowSwitch())return;
+  let first=null,failures=[];
+  for(const file of files){
+    let url=null;
+    try{
+      assert(crypto.subtle,"请用支持本地文件 SHA-256 的 Chrome 或 Edge 打开");
+      const digest=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+      const id="sha256:"+[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");
+      const image=new Image();url=URL.createObjectURL(file);image.src=url;await image.decode();
+      const prev=state.assets.get(id);
+      assert(!prev||(prev.width===image.naturalWidth&&prev.height===image.naturalHeight),"该哈希的草稿尺寸与原图不符");
+      if(prev?.url)URL.revokeObjectURL(prev.url);
+      state.assets.set(id,{id,name:file.name,width:image.naturalWidth,height:image.naturalHeight,url});url=null;first=first||id;
+    }catch(err){failures.push(file.name+"（"+err.message+"）")}finally{if(url)URL.revokeObjectURL(url)}
+  }
+  if(first)openAsset(first);escStatus(failures.length?"未载入："+failures.join("、"):"图片已就绪。"+(state.reviewer?"":"请设置审片人代号。"),Boolean(failures.length));
+};
+async function save(status){
+  const a=state.assets.get(state.selected);
+  if(!a?.url||!state.reviewer)return escStatus("请设置审片人代号并加载本地原图。",true);
+  try{
+    const entry=valid({asset_id:a.id,filename:a.name,width:a.width,height:a.height,reviewer_id:state.reviewer,entry_status:status,
+      probe_classes:checked("classes"),visible_entities:lines("visible"),excluded_entities:lines("absent"),
+      motion_context:byId("motion").value,dimension:byId("dimension").value,score:byId("score").value,expected_route:byId("route").value,
+      expected_rules:checked("rules"),candidate_context:byId("context").value.trim(),evidence_regions:structuredClone(state.boxes),updated_at_utc:new Date().toISOString()});
+    const k=keyOf(a.id,state.reviewer,entry.dimension),base=state.baseline;
+    state.entries=await transaction(latest=>{
+      const other=latest.get(k);
+      assert(!other||(base&&stable(other)===stable(base)),"另一标签页已更新同一人的判读，请先保留当前文字，再刷新查阅");
+      if(base && base.dimension!==entry.dimension){
+        const previousKey=keyOf(base.asset_id,base.reviewer_id,base.dimension);
+        assert(stable(latest.get(previousKey))===stable(base),"另一标签页已更新原来的草稿，请刷新查阅");
+        latest.delete(previousKey);
+      }
+      latest.set(k,entry);return latest;
+    });
+    state.baseline=entry;addMetadata();state.dirty=false;refreshQueue();dimensionSummary();
+    escStatus(status==="IN_PROGRESS"?"个人草稿已保存到本机。":"已标为待复核。导出 JSON 后交给独立复审人。");
+    return true;
+  }catch(err){escStatus("保存失败："+err.message,true);return false}
+}
+byId("save").onclick=()=>save("IN_PROGRESS");byId("ready").onclick=()=>save("READY_FOR_ADJUDICATION");
+byId("download").onclick=()=>{
+  if(state.dirty)return escStatus("请先保存当前修改，再导出。",true);
+  try{state.entries=storedEntries();addMetadata();refreshQueue()}catch(err){return escStatus("无法读取本机草稿："+err.message,true)}
+  if(!state.entries.size)return escStatus("当前没有已保存的个人草稿。",true);
+  const blob=new Blob([JSON.stringify(documentOf(state.entries),null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="agm-gold-drafts-"+new Date().toISOString().replace(/[:.]/g,"-")+".json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);escStatus("已导出 "+state.entries.size+" 条个人草稿。");
+};
+byId("load-json").onchange=async event=>{
+  const file=event.target.files[0];event.target.value="";if(!file||!allowSwitch())return;
+  try{
+    const doc=JSON.parse(await file.text());let result;
+    state.entries=await transaction(latest=>{
+      result=merge(doc,latest);
+      for(const e of result.merged.values()){
+        const known=state.assets.get(e.asset_id);assert(!known||(known.width===e.width&&known.height===e.height),"导入尺寸与已加载原图不一致");
+      }
+      return result.merged;
+    });
+    addMetadata();openAsset(state.selected||state.assets.keys().next().value||null);
+    escStatus("导入 "+result.added+" 条，相同 "+result.duplicates+" 条，保留本地、跳过冲突 "+result.conflicts+" 条。",result.conflicts>0);
+  }catch(err){escStatus("导入失败："+err.message,true)}
+};
+window.addEventListener("beforeunload",e=>{if(state.dirty){e.preventDefault();e.returnValue=""}});
+try{
+  state.entries=storedEntries();
+  if(state.entries.size){addMetadata();openAsset(state.assets.keys().next().value||null);escStatus("已恢复本机草稿。选择相同原图并设置审片人代号即可继续。")}
+}catch(err){escStatus("本机草稿读取失败："+err.message,true)}
+</script>
+</body>
+</html>

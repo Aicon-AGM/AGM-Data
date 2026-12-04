@@ -1,0 +1,26 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "image_uri": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Image Uri",
+      "type": "string"
+    },
+    "phrases": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Phrases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "image_uri",
+    "phrases"
+  ],
+  "title": "GroundingRequest",
+  "type": "object"
+}
